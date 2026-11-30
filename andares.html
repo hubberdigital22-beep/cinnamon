@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolha seu andar · Cinnamon Studio</title>
+  <meta name="description" content="Passe pela torre do Cinnamon Studio, na Orla de Palmas – TO, e escolha o andar que você quer conhecer.">
+  <!-- Prévia em aprovação: fora do índice até o OK do cliente -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#22231f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Escolha seu andar · Cinnamon Studio">
+  <meta property="og:description" content="Passe pela torre e escolha o andar que você quer conhecer. Studios de 29,92 m² na Orla de Palmas – TO.">
+  <meta property="og:image" content="https://www.cinnamonstudio.com.br/img/og-cinnamon.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://www.cinnamonstudio.com.br/andares">
+  <meta property="og:site_name" content="Cinnamon Studio">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/img/andares-torre-1400.webp">
+  <style>
+    :root{
+      --dark:#22231f; --dark-2:#171816; --dark-3:#2c2d28;
+      --cream:#f3eee5; --cream-2:#f0eadc;
+      --tan:#b7a48e; --tan-soft:rgba(183,164,142,.28);
+      --line:rgba(243,238,229,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--dark-2);color:var(--cream);font-family:Montserrat,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit}
+    :focus-visible{outline:1px solid var(--tan);outline-offset:4px}
+
+    .page{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:100vh}
+
+    /* ---------- painel ---------- */
+    .panel{display:flex;flex-direction:column;justify-content:space-between;gap:3rem;padding:clamp(1.5rem,3.2vw,3.5rem);border-right:1px solid var(--line);min-width:0}
+    .panel-inner{max-width:30rem;width:100%}
+    .brand{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none;line-height:1}
+    .brand b{font-weight:300;letter-spacing:.28em;font-size:1.05rem}
+    .brand span{font-weight:400;letter-spacing:.5em;font-size:.55rem;color:var(--tan);margin-top:.35rem;margin-right:-.5em}
+    .eyebrow{font-weight:500;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tan)}
+    h1{font-weight:200;font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.05;letter-spacing:-.01em;margin:.9rem 0 1rem;text-wrap:balance}
+    .lead{font-size:.98rem;line-height:1.65;color:rgba(243,238,229,.72);max-width:26rem}
+
+    .detail{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.8rem}
+    .floor-head{display:flex;align-items:flex-end;gap:1.2rem}
+    .floor-num{font-weight:200;font-size:clamp(5rem,9vw,8.5rem);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2ch}
+    .floor-num.is-empty{color:rgba(243,238,229,.18)}
+    .floor-label{padding-bottom:.4rem}
+    .floor-label .eyebrow{display:block}
+    .floor-label small{display:block;margin-top:.45rem;font-size:.82rem;color:rgba(243,238,229,.6)}
+    dl{display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.5rem;margin-top:1.8rem;font-size:.9rem}
+    dt{color:rgba(243,238,229,.55)}
+    dd{text-align:right;font-variant-numeric:tabular-nums}
+    .cta{display:inline-flex;align-items:center;gap:.9rem;margin-top:2rem;padding:1rem 1.6rem;border:1px solid var(--tan);background:transparent;color:var(--cream);font:500 .7rem/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s}
+    .cta:hover{background:var(--tan);color:var(--dark-2)}
+    .cta[aria-disabled="true"]{opacity:.35;pointer-events:none}
+    .cta i{font-style:normal;display:inline-block;transition:transform .25s}
+    .cta:hover i{transform:translateX(4px)}
+    .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.72rem;color:rgba(243,238,229,.45)}
+    .foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+    /* ---------- palco ---------- */
+    .stage{position:relative;height:100vh;aspect-ratio:1/1;max-width:68vw;background:var(--dark);overflow:hidden;position:sticky;top:0}
+    .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .floor{fill:transparent;cursor:pointer}
+    .floor.is-on{fill:var(--tan-soft);stroke:var(--cream);stroke-width:3;stroke-linejoin:round}
+    .floor.is-active{fill:rgba(183,164,142,.42);stroke:var(--cream);stroke-width:4}
+    .dim{opacity:0;transition:opacity .35s ease;pointer-events:none}
+    .stage.has-focus .dim{opacity:1}
+
+    .tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--dark-2);border:1px solid var(--tan-soft);padding:.55rem .8rem;font:500 .66rem/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .15s;white-space:nowrap}
+    .tag.is-on{opacity:1}
+
+    /* elevador: índice de andares */
+    .lift{position:absolute;right:clamp(.75rem,1.6vw,1.5rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:.6rem .35rem;background:rgba(23,24,22,.62);border:1px solid var(--line)}
+    .lift button{appearance:none;border:0;background:transparent;color:rgba(243,238,229,.55);font:400 .7rem/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;width:2.3rem;height:1.55rem;cursor:pointer;transition:color .2s,background-color .2s}
+    .lift button:hover,.lift button.is-on{color:var(--cream);background:var(--tan-soft)}
+    .lift button[aria-pressed="true"]{color:var(--dark-2);background:var(--cream)}
+    .hint{position:absolute;left:clamp(1rem,2vw,2rem);bottom:clamp(1rem,2vw,2rem);font-size:.72rem;letter-spacing:.06em;color:rgba(243,238,229,.7);background:rgba(23,24,22,.55);padding:.5rem .75rem;transition:opacity .4s}
+    .hint.is-gone{opacity:0}
+
+    @media (max-width:860px){
+      .page{grid-template-columns:1fr}
+      .stage{order:-1;height:auto;width:100%;max-width:none;position:relative}
+      .panel{border-right:0;padding:1.6rem 1rem 2rem;gap:2rem}
+      .brand-mobile{position:absolute;left:1rem;top:1rem;z-index:2}
+      .panel .brand{display:none}
+      .lift{top:auto;bottom:.6rem;right:50%;transform:translateX(50%);flex-direction:row;max-width:calc(100% - 1.2rem);overflow-x:auto;padding:.3rem}
+      .lift button{width:1.9rem;flex:0 0 auto}
+      .hint{display:none}
+      .tag{display:none}
+      .detail{margin-top:1.8rem}
+    }
+    @media (min-width:861px){ .brand-mobile{display:none} }
+    @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="panel">
+      <div class="panel-inner">
+        <a class="brand" href="/" aria-label="Cinnamon Studio — voltar ao site"><b>CINNAMON</b><span>STUDIO</span></a>
+
+        <div style="margin-top:clamp(2rem,6vh,4.5rem)">
+          <p class="eyebrow">Escolha seu andar</p>
+          <h1>Qual andar é o seu?</h1>
+          <p class="lead">Passe o cursor pela torre e clique no andar que você quer conhecer. No celular, toque na foto ou nos números.</p>
+        </div>
+
+        <section class="detail" aria-live="polite" aria-label="Andar selecionado">
+          <div class="floor-head">
+            <div class="floor-num is-empty" id="floorNum">—</div>
+            <div class="floor-label">
+              <span class="eyebrow">Andar</span>
+              <small id="floorSub">Nenhum andar escolhido</small>
+            </div>
+          </div>
+          <dl>
+            <dt>Studio</dt><dd>29,92 m²</dd>
+            <dt>Interno</dt><dd>Studio com 22,44 m²</dd>
+            <dt>Sacada</dt><dd>Sacada com 7,48 m²</dd>
+            <!-- AJUSTAR: disponibilidade e preço por andar vêm da tabela da incorporadora (objeto ANDARES no script) -->
+            <dt>Disponibilidade</dt><dd id="floorStatus">Sob consulta</dd>
+            <dt>Valor</dt><dd id="floorPrice">Sob consulta</dd>
+          </dl>
+          <a class="cta" id="cta" href="/#contato" aria-disabled="true">Tenho interesse neste andar <i aria-hidden="true">→</i></a>
+        </section>
+      </div>
+
+      <div class="foot">
+        <span>Imagens meramente ilustrativas.</span>
+        <a href="/">Voltar ao site</a>
+      </div>
+    </aside>
+
+    <div class="stage" id="stage">
+      <a class="brand brand-mobile" href="/" aria-label="Cinnamon Studio — voltar ao site"><b>CINNAMON</b><span>STUDIO</span></a>
+      <svg id="tower" viewBox="0 0 2400 2400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="towerTitle">
+        <title id="towerTitle">Torre do Cinnamon Studio ao pôr do sol, com os andares destacáveis</title>
+        <defs>
+          <mask id="focusMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2400" height="2400">
+            <rect width="2400" height="2400" fill="#fff"/>
+            <g id="maskHoles" fill="#000"></g>
+          </mask>
+        </defs>
+        <image id="towerImg" href="/img/andares-torre-1400.webp" width="2400" height="2400" preserveAspectRatio="none"/>
+        <rect class="dim" width="2400" height="2400" fill="#171816" fill-opacity=".5" mask="url(#focusMask)"/>
+        <g id="floors"></g>
+      </svg>
+      <div class="tag" id="tag" aria-hidden="true">Andar —</div>
+      <nav class="lift" id="lift" aria-label="Andares"></nav>
+      <p class="hint" id="hint">Passe o cursor pela torre</p>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Polígonos medidos sobre o render "CINNAMON - Render 2" (viewBox 2400×2400).
+  // 15 andares contados na imagem, nas duas alas. AJUSTAR: confirmar com o arquiteto a numeração real dos pavimentos.
+  const FLOORS = [{"n":1,"r":"1395,1996 2047,2027 2047,1936 1396,1883","l":"940,2025 302,2067 302,1980 940,1920"},{"n":2,"r":"1396,1883 2047,1936 2047,1846 1396,1769","l":"940,1920 302,1980 302,1892 941,1815"},{"n":3,"r":"1396,1769 2047,1846 2047,1755 1397,1656","l":"941,1815 302,1892 302,1804 941,1710"},{"n":4,"r":"1397,1656 2047,1755 2047,1665 1397,1544","l":"941,1710 302,1804 302,1716 942,1605"},{"n":5,"r":"1397,1544 2047,1665 2047,1574 1398,1431","l":"942,1605 302,1716 302,1628 942,1500"},{"n":6,"r":"1398,1431 2047,1574 2047,1484 1398,1319","l":"942,1500 302,1628 302,1540 943,1394"},{"n":7,"r":"1398,1319 2047,1484 2047,1394 1399,1206","l":"943,1394 302,1540 302,1452 943,1289"},{"n":8,"r":"1399,1206 2047,1394 2047,1304 1399,1094","l":"943,1289 302,1452 301,1363 943,1183"},{"n":9,"r":"1399,1094 2047,1304 2047,1215 1400,982","l":"943,1183 301,1363 301,1275 944,1077"},{"n":10,"r":"1400,982 2047,1215 2047,1125 1400,870","l":"944,1077 301,1275 301,1186 944,971"},{"n":11,"r":"1400,870 2047,1125 2047,1035 1401,759","l":"944,971 301,1186 301,1097 945,865"},{"n":12,"r":"1401,759 2047,1035 2047,946 1401,647","l":"945,865 301,1097 301,1009 945,758"},{"n":13,"r":"1401,647 2047,946 2047,856 1402,536","l":"945,758 301,1009 301,920 946,652"},{"n":14,"r":"1402,536 2047,856 2047,767 1402,425","l":"946,652 301,920 301,831 946,545"},{"n":15,"r":"1402,425 2047,767 2047,678 1402,314","l":"946,545 301,831 301,742 946,438"}];
+
+  // AJUSTAR: preencher com a tabela real. Ex.: { 12: { status: "Disponível", price: "R$ …" } }
+  const ANDARES = {};
+
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage"), gFloors = $("floors"), holes = $("maskHoles"), tag = $("tag"), lift = $("lift"), hint = $("hint");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (window.innerWidth > 860 && (window.devicePixelRatio || 1) * Math.min(innerHeight, innerWidth * .68) > 1100) {
+    const hi = new Image(); hi.src = "/img/andares-torre-2400.webp";
+    hi.onload = () => $("towerImg").setAttribute("href", hi.src);
+  }
+
+  const shapes = {}, liftBtns = {};
+  FLOORS.forEach(({ n, r, l }) => {
+    const g = document.createElementNS(NS, "g");
+    g.dataset.n = n;
+    [r, l].forEach((pts) => {
+      const p = document.createElementNS(NS, "polygon");
+      p.setAttribute("points", pts); p.setAttribute("class", "floor");
+      g.appendChild(p);
+    });
+    gFloors.appendChild(g);
+    shapes[n] = [...g.children];
+  });
+  for (let n = FLOORS.length; n >= 1; n--) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n; b.dataset.n = n;
+    b.setAttribute("aria-label", `Andar ${n}`); b.setAttribute("aria-pressed", "false");
+    lift.appendChild(b); liftBtns[n] = b;
+  }
+  if (window.innerWidth <= 860) [...lift.children].reverse().forEach((b) => lift.appendChild(b));
+
+  let hover = null, active = null;
+
+  function paint() {
+    const focus = hover ?? active;
+    Object.entries(shapes).forEach(([n, ps]) => {
+      n = +n;
+      ps.forEach((p) => {
+        p.classList.toggle("is-on", n === hover && n !== active);
+        p.classList.toggle("is-active", n === active);
+      });
+      liftBtns[n].classList.toggle("is-on", n === hover);
+      liftBtns[n].setAttribute("aria-pressed", String(n === active));
+    });
+    holes.innerHTML = "";
+    if (focus) shapes[focus].forEach((p) => { const c = document.createElementNS(NS, "polygon"); c.setAttribute("points", p.getAttribute("points")); holes.appendChild(c); });
+    stage.classList.toggle("has-focus", !!focus);
+  }
+
+  function select(n, { push = true } = {}) {
+    active = n; paint();
+    const d = ANDARES[n] || {};
+    const num = $("floorNum");
+    num.textContent = String(n).padStart(2, "0"); num.classList.remove("is-empty");
+    $("floorSub").textContent = n === FLOORS.length ? "Último andar da torre" : `${n}º andar`;
+    $("floorStatus").textContent = d.status || "Sob consulta";
+    $("floorPrice").textContent = d.price || "Sob consulta";
+    const cta = $("cta");
+    cta.href = `/?andar=${n}#contato`; cta.removeAttribute("aria-disabled");
+    if (push) history.replaceState(null, "", `?andar=${n}`);
+  }
+
+  function setHover(n) { if (hover === n) return; hover = n; paint(); }
+
+  gFloors.addEventListener("pointerover", (e) => {
+    const g = e.target.closest("g[data-n]"); if (!g) return;
+    setHover(+g.dataset.n); tag.textContent = `Andar ${g.dataset.n}`; tag.classList.add("is-on");
+    hint.classList.add("is-gone");
+  });
+  gFloors.addEventListener("pointerout", (e) => {
+    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#floors")) return;
+    setHover(null); tag.classList.remove("is-on");
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!canHover) return;
+    const r = stage.getBoundingClientRect();
+    tag.style.transform = `translate(${e.clientX - r.left + 18}px, ${e.clientY - r.top - 34}px)`;
+  });
+  gFloors.addEventListener("click", (e) => {
+    const g = e.target.closest("g[data-n]"); if (g) select(+g.dataset.n);
+  });
+
+  lift.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(+b.dataset.n); });
+  lift.addEventListener("pointerover", (e) => { const b = e.target.closest("button"); if (b && canHover) setHover(+b.dataset.n); });
+  lift.addEventListener("pointerleave", () => setHover(null));
+  lift.addEventListener("keydown", (e) => {
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    const up = e.key === "ArrowUp" || e.key === "ArrowRight";
+    const n = Math.min(FLOORS.length, Math.max(1, (active || 0) + (up ? 1 : -1)));
+    select(n); liftBtns[n].focus();
+  });
+
+  const fromUrl = +new URLSearchParams(location.search).get("andar");
+  if (fromUrl >= 1 && fromUrl <= FLOORS.length) {
+    select(fromUrl, { push: false });
+  } else if (!reduce) {
+    // Apresenta a interação: acende os andares de baixo para cima, uma vez.
+    let n = 0;
+    const t = setInterval(() => {
+      n++;
+      if (n > FLOORS.length) { clearInterval(t); setHover(null); return; }
+      if (hover === null || hover === n - 1) setHover(n);
+    }, 70);
+  }
+})();
+</script>
+</body>
+</html>
