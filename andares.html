@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Escolha seu andar · Cinnamon Studio</title>
-  <meta name="description" content="Passe pela torre do Cinnamon Studio, na Orla de Palmas – TO, e escolha o andar que você quer conhecer.">
+  <title>Escolha seu studio · Cinnamon Studio</title>
+  <meta name="description" content="Passe pela torre do Cinnamon Studio, na Orla de Palmas – TO, escolha o andar, compare os studios e entre para ver cada ambiente.">
   <!-- Prévia em aprovação: fora do índice até o OK do cliente -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#22231f">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Escolha seu andar · Cinnamon Studio">
-  <meta property="og:description" content="Passe pela torre e escolha o andar que você quer conhecer. Studios de 29,92 m² na Orla de Palmas – TO.">
+  <meta property="og:title" content="Escolha seu studio · Cinnamon Studio">
+  <meta property="og:description" content="Escolha o andar, compare os studios e entre para ver cada ambiente. Studios de 29,92 m² na Orla de Palmas – TO.">
   <meta property="og:image" content="https://www.cinnamonstudio.com.br/img/og-cinnamon.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,112 +31,252 @@
       --dark:#22231f; --dark-2:#171816; --dark-3:#2c2d28;
       --cream:#f3eee5; --cream-2:#f0eadc;
       --tan:#b7a48e; --tan-soft:rgba(183,164,142,.28);
-      --line:rgba(243,238,229,.12);
+      --line:rgba(243,238,229,.12); --muted:rgba(243,238,229,.6);
+      --ease:cubic-bezier(.65,0,.25,1);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{height:100%}
     body{background:var(--dark-2);color:var(--cream);font-family:Montserrat,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     a{color:inherit}
-    :focus-visible{outline:1px solid var(--tan);outline-offset:4px}
+    button{font-family:inherit;color:inherit}
+    :focus-visible{outline:1px solid var(--tan);outline-offset:3px}
+    [hidden]{display:none!important}
+    .eyebrow{font-weight:500;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tan)}
 
     .page{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:100vh}
 
     /* ---------- painel ---------- */
-    .panel{display:flex;flex-direction:column;justify-content:space-between;gap:3rem;padding:clamp(1.5rem,3.2vw,3.5rem);border-right:1px solid var(--line);min-width:0}
-    .panel-inner{max-width:30rem;width:100%}
+    .panel{display:flex;flex-direction:column;gap:2rem;padding:clamp(1.5rem,3vw,3.2rem);border-right:1px solid var(--line);min-width:0;max-height:100vh;overflow-y:auto;position:sticky;top:0}
+    .panel-body{flex:1;max-width:31rem;width:100%}
     .brand{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none;line-height:1}
     .brand b{font-weight:300;letter-spacing:.28em;font-size:1.05rem}
     .brand span{font-weight:400;letter-spacing:.5em;font-size:.55rem;color:var(--tan);margin-top:.35rem;margin-right:-.5em}
-    .eyebrow{font-weight:500;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tan)}
-    h1{font-weight:200;font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.05;letter-spacing:-.01em;margin:.9rem 0 1rem;text-wrap:balance}
-    .lead{font-size:.98rem;line-height:1.65;color:rgba(243,238,229,.72);max-width:26rem}
+    .crumbs{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:clamp(1.6rem,5vh,3.6rem);font-size:.72rem;color:var(--muted)}
+    .crumbs button{background:none;border:0;cursor:pointer;font-size:.72rem;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:0 0 .15rem}
+    .crumbs button:hover{color:var(--cream)}
+    .crumbs span[aria-current]{color:var(--cream)}
+    .view{margin-top:1.6rem;animation:rise .45s var(--ease)}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    h1,h2{font-weight:200;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+    h1{font-size:clamp(2.2rem,4vw,3.5rem);margin:.9rem 0 1rem}
+    h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin:.8rem 0 .9rem}
+    .lead{font-size:.95rem;line-height:1.65;color:rgba(243,238,229,.72);max-width:27rem}
+    .steps{list-style:none;margin-top:2.2rem;border-top:1px solid var(--line)}
+    .steps li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.88rem;color:rgba(243,238,229,.8)}
+    .steps b{font-weight:500;font-size:.68rem;letter-spacing:.2em;color:var(--tan);padding-top:.15rem}
 
-    .detail{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.8rem}
-    .floor-head{display:flex;align-items:flex-end;gap:1.2rem}
-    .floor-num{font-weight:200;font-size:clamp(5rem,9vw,8.5rem);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2ch}
-    .floor-num.is-empty{color:rgba(243,238,229,.18)}
-    .floor-label{padding-bottom:.4rem}
-    .floor-label .eyebrow{display:block}
-    .floor-label small{display:block;margin-top:.45rem;font-size:.82rem;color:rgba(243,238,229,.6)}
-    dl{display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.5rem;margin-top:1.8rem;font-size:.9rem}
-    dt{color:rgba(243,238,229,.55)}
-    dd{text-align:right;font-variant-numeric:tabular-nums}
-    .cta{display:inline-flex;align-items:center;gap:.9rem;margin-top:2rem;padding:1rem 1.6rem;border:1px solid var(--tan);background:transparent;color:var(--cream);font:500 .7rem/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s}
-    .cta:hover{background:var(--tan);color:var(--dark-2)}
-    .cta[aria-disabled="true"]{opacity:.35;pointer-events:none}
-    .cta i{font-style:normal;display:inline-block;transition:transform .25s}
-    .cta:hover i{transform:translateX(4px)}
+    .big{display:flex;align-items:flex-end;gap:1.1rem;margin-top:1.4rem}
+    .big-num{font-weight:200;font-size:clamp(4.6rem,8vw,7.5rem);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .big small{display:block;margin-top:.4rem;font-size:.82rem;color:var(--muted)}
+    dl.specs{display:grid;grid-template-columns:auto 1fr;gap:.7rem 1.4rem;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.88rem}
+    dl.specs dt{color:rgba(243,238,229,.55)}
+    dl.specs dd{text-align:right;font-variant-numeric:tabular-nums}
+
+    .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:1.4rem;background:var(--line);border:1px solid var(--line)}
+    .unit{display:flex;flex-direction:column;gap:.3rem;text-align:left;padding:.85rem .9rem;background:var(--dark-2);border:0;cursor:pointer;transition:background-color .2s}
+    .unit:hover,.unit.is-on{background:var(--dark-3)}
+    .unit[aria-pressed="true"]{background:var(--cream);color:var(--dark-2)}
+    .unit[aria-pressed="true"] .unit-meta{color:rgba(23,24,22,.65)}
+    .unit-code{font-weight:300;font-size:1.25rem;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+    .unit-meta{font-size:.7rem;color:var(--muted);letter-spacing:.02em}
+    .unit-meta i{font-style:normal;color:var(--tan)}
+
+    .plan-thumb{margin-top:1.4rem;border:1px solid var(--line);background:var(--cream);display:block}
+    .plan-thumb img{display:block;width:100%;height:auto}
+    .note{margin-top:.8rem;font-size:.72rem;line-height:1.55;color:rgba(243,238,229,.5)}
+
+    .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;padding:.95rem 1.3rem;border:1px solid var(--tan);background:transparent;color:var(--cream);font:500 .66rem/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+    .btn:hover{background:var(--tan);color:var(--dark-2)}
+    .btn.primary{background:var(--cream);border-color:var(--cream);color:var(--dark-2)}
+    .btn.primary:hover{background:var(--tan);border-color:var(--tan)}
+    .btn.ghost{border-color:var(--line)}
+    .btn.ghost[aria-pressed="true"]{border-color:var(--tan);color:var(--tan)}
+    .btn i{font-style:normal}
+
+    .tray{position:sticky;bottom:0;margin:0 calc(-1*clamp(1.5rem,3vw,3.2rem)) calc(-1*clamp(1.5rem,3vw,3.2rem));padding:.9rem clamp(1.5rem,3vw,3.2rem);background:var(--dark);border-top:1px solid var(--line);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+    .tray-chips{display:flex;gap:.4rem;flex:1;flex-wrap:wrap}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .6rem;border:1px solid var(--line);font-size:.75rem;font-variant-numeric:tabular-nums;background:none;cursor:pointer}
+    .chip:hover{border-color:var(--tan)}
+    .chip span{color:var(--muted)}
     .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.72rem;color:rgba(243,238,229,.45)}
     .foot a{text-decoration:none;border-bottom:1px solid var(--line)}
 
     /* ---------- palco ---------- */
-    .stage{position:relative;height:100vh;aspect-ratio:1/1;max-width:68vw;background:var(--dark);overflow:hidden;position:sticky;top:0}
+    .stage{position:sticky;top:0;height:100vh;aspect-ratio:1/1;max-width:68vw;background:var(--dark);overflow:hidden}
     .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #world{transform-origin:0 0;transform-box:view-box;transition:transform 1s var(--ease)}
     .floor{fill:transparent;cursor:pointer}
     .floor.is-on{fill:var(--tan-soft);stroke:var(--cream);stroke-width:3;stroke-linejoin:round}
-    .floor.is-active{fill:rgba(183,164,142,.42);stroke:var(--cream);stroke-width:4}
-    .dim{opacity:0;transition:opacity .35s ease;pointer-events:none}
-    .stage.has-focus .dim{opacity:1}
+    .floor.is-active{fill:rgba(183,164,142,.38);stroke:var(--cream);stroke-width:4}
+    .zoomed .floor.is-on,.zoomed .floor.is-active{fill:transparent;stroke:none}
+    .bay{fill:transparent;stroke:rgba(243,238,229,.22);stroke-width:1.2;cursor:pointer;vector-effect:non-scaling-stroke;transition:fill .2s}
+    .bay.is-on{fill:var(--tan-soft);stroke:var(--cream)}
+    .bay.is-active{fill:rgba(243,238,229,.22);stroke:var(--cream);stroke-width:2}
+    .bay.is-compare{stroke:var(--tan);stroke-width:2;stroke-dasharray:6 4}
+    .pin{cursor:pointer}
+    .pin circle{fill:var(--dark-2);stroke:var(--cream);vector-effect:non-scaling-stroke;stroke-width:1}
+    .pin text{fill:var(--cream);font-family:Montserrat,sans-serif;font-weight:500;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+    .pin.is-on circle,.pin.is-active circle{fill:var(--cream)}
+    .pin.is-on text,.pin.is-active text{fill:var(--dark-2)}
+    .dim{opacity:0;transition:opacity .4s ease;pointer-events:none}
+    .has-focus .dim{opacity:1}
 
-    .tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--dark-2);border:1px solid var(--tan-soft);padding:.55rem .8rem;font:500 .66rem/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .15s;white-space:nowrap}
+    .tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--dark-2);border:1px solid var(--tan-soft);padding:.55rem .8rem;font:500 .64rem/1 Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:0;transition:opacity .15s;white-space:nowrap}
     .tag.is-on{opacity:1}
-
-    /* elevador: índice de andares */
-    .lift{position:absolute;right:clamp(.75rem,1.6vw,1.5rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:.6rem .35rem;background:rgba(23,24,22,.62);border:1px solid var(--line)}
+    .lift{position:absolute;right:clamp(.75rem,1.6vw,1.5rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:.55rem .35rem;background:rgba(23,24,22,.66);border:1px solid var(--line)}
     .lift button{appearance:none;border:0;background:transparent;color:rgba(243,238,229,.55);font:400 .7rem/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;width:2.3rem;height:1.55rem;cursor:pointer;transition:color .2s,background-color .2s}
     .lift button:hover,.lift button.is-on{color:var(--cream);background:var(--tan-soft)}
     .lift button[aria-pressed="true"]{color:var(--dark-2);background:var(--cream)}
-    .hint{position:absolute;left:clamp(1rem,2vw,2rem);bottom:clamp(1rem,2vw,2rem);font-size:.72rem;letter-spacing:.06em;color:rgba(243,238,229,.7);background:rgba(23,24,22,.55);padding:.5rem .75rem;transition:opacity .4s}
-    .hint.is-gone{opacity:0}
+    .stage-bar{position:absolute;left:clamp(.75rem,1.6vw,1.5rem);top:clamp(.75rem,1.6vw,1.5rem);display:flex;gap:.4rem;flex-wrap:wrap}
+    .stage-bar .btn{background:rgba(23,24,22,.72);border-color:var(--line);padding:.75rem 1rem}
+    .stage-bar .btn:hover{background:var(--cream);color:var(--dark-2)}
+    .hint{position:absolute;left:clamp(1rem,2vw,2rem);bottom:clamp(1rem,2vw,2rem);font-size:.72rem;letter-spacing:.06em;color:rgba(243,238,229,.75);background:rgba(23,24,22,.6);padding:.5rem .75rem;transition:opacity .4s;pointer-events:none}
+    .curtain{position:absolute;inset:0;background:var(--dark-2);opacity:0;pointer-events:none;transition:opacity .5s ease}
+    .curtain.is-on{opacity:1}
+
+    /* ---------- comparar ---------- */
+    dialog{margin:auto;border:1px solid var(--line);background:var(--dark-2);color:var(--cream);padding:0;max-width:min(64rem,calc(100vw - 2rem));width:100%;max-height:calc(100vh - 2rem)}
+    dialog::backdrop{background:rgba(23,24,22,.78)}
+    .dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.6rem 1.6rem 0}
+    .dlg-body{padding:1.2rem 1.6rem 1.6rem;overflow:auto}
+    .x{background:none;border:1px solid var(--line);width:2.4rem;height:2.4rem;cursor:pointer;font-size:1rem;flex:0 0 auto}
+    .x:hover{border-color:var(--tan)}
+    table.cmp{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;min-width:34rem}
+    .cmp th,.cmp td{padding:.85rem .9rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .cmp thead th{font-weight:200;font-size:2rem;letter-spacing:-.02em}
+    .cmp tbody th{font-weight:400;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,229,.55);width:11rem}
+    .cmp tr.differs td{color:var(--cream)}
+    .cmp tr.differs th::after{content:"muda";margin-left:.6rem;padding:.15rem .4rem;border:1px solid var(--tan);color:var(--tan);font-size:.58rem;letter-spacing:.18em}
+    .cmp tr.same td{color:rgba(243,238,229,.55)}
+    .cmp td .btn{padding:.7rem .9rem}
+
+    /* ---------- tour dentro do studio ---------- */
+    .tour{position:fixed;inset:0;z-index:50;background:var(--dark-2);display:grid;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .6s ease}
+    .tour.is-open{opacity:1}
+    .tour-media{position:absolute;inset:0;overflow:hidden}
+    .tour-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,transform 14s linear;transform:scale(1.001)}
+    .tour-media img.is-on{opacity:1;transform:scale(1.07)}
+    .tour-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,22,.7) 0%,rgba(23,24,22,0) 22%,rgba(23,24,22,0) 55%,rgba(23,24,22,.85) 100%);pointer-events:none}
+    .tour-top,.tour-bottom{position:relative;z-index:2;padding:clamp(1rem,2.4vw,2rem)}
+    .tour-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+    .tour-title{font-size:.85rem;color:rgba(243,238,229,.8)}
+    .tour-title b{display:block;font-weight:300;font-size:1.3rem;color:var(--cream);margin-top:.35rem;font-variant-numeric:tabular-nums}
+    .tour-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:end}
+    .room-name{font-weight:200;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.95;letter-spacing:-.02em}
+    .room-line{margin-top:.6rem;font-size:.9rem;color:rgba(243,238,229,.78);max-width:30rem}
+    .rooms{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:1.3rem}
+    .rooms button{background:rgba(23,24,22,.55);border:1px solid var(--line);padding:.6rem .8rem;font:500 .62rem/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+    .rooms button:hover{border-color:var(--tan)}
+    .rooms button[aria-current="true"]{background:var(--cream);color:var(--dark-2);border-color:var(--cream)}
+    .shots{display:flex;gap:.4rem;margin-top:.9rem;overflow-x:auto;padding-bottom:.2rem}
+    .shots button{flex:0 0 auto;width:5.5rem;height:3.6rem;border:1px solid var(--line);padding:0;background:var(--dark);cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+    .shots button img{width:100%;height:100%;object-fit:cover;display:block}
+    .shots button:hover{opacity:1}
+    .shots button[aria-current="true"]{opacity:1;border-color:var(--cream)}
+    .minimap{position:relative;width:min(22rem,34vw);background:var(--cream);border:1px solid var(--line)}
+    .minimap img{display:block;width:100%;height:auto}
+    .minimap button{position:absolute;width:1.6rem;height:1.6rem;margin:-.8rem 0 0 -.8rem;border-radius:50%;border:1px solid var(--dark-2);background:rgba(243,238,229,.92);cursor:pointer;font:500 .6rem/1 Montserrat,sans-serif;color:var(--dark-2);transition:background-color .2s,color .2s}
+    .minimap button[aria-current="true"],.minimap button:hover{background:var(--dark-2);color:var(--cream)}
+    .minimap figcaption{position:absolute;left:0;bottom:100%;padding-bottom:.4rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,229,.7)}
+    .tour-nav{display:flex;gap:.4rem}
+    .tour-nav button{width:3rem;height:3rem;border:1px solid var(--line);background:rgba(23,24,22,.6);cursor:pointer;font-size:1.05rem}
+    .tour-nav button:hover{background:var(--cream);color:var(--dark-2)}
+    .tour-count{font-size:.7rem;letter-spacing:.2em;color:var(--tan);font-variant-numeric:tabular-nums}
+
+    /* ---------- formulário ---------- */
+    .form{display:grid;gap:.9rem;margin-top:.4rem}
+    .form label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,229,.6);margin-bottom:.35rem}
+    .form input,.form select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(243,238,229,.3);color:var(--cream);font:300 1rem Montserrat,sans-serif;padding:.55rem 0}
+    .form select option{color:#171816}
+    .form input:focus,.form select:focus{outline:none;border-bottom-color:var(--tan)}
+    .form__consent{display:flex!important;gap:.6rem;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.75rem!important;line-height:1.5}
+    .form__consent input{width:auto;margin-top:.2rem}
+    .form__msg{font-size:.85rem;color:var(--tan)}
 
     @media (max-width:860px){
       .page{grid-template-columns:1fr}
-      .stage{order:-1;height:auto;width:100%;max-width:none;position:relative}
-      .panel{border-right:0;padding:1.6rem 1rem 2rem;gap:2rem}
-      .brand-mobile{position:absolute;left:1rem;top:1rem;z-index:2}
+      .stage{order:-1;position:relative;height:auto;width:100%;max-width:none}
+      .panel{position:static;max-height:none;border-right:0;padding:1.4rem 1rem 0}
       .panel .brand{display:none}
+      .crumbs{margin-top:0}
+      .brand-m{position:absolute;right:1rem;top:1rem;z-index:2}
       .lift{top:auto;bottom:.6rem;right:50%;transform:translateX(50%);flex-direction:row;max-width:calc(100% - 1.2rem);overflow-x:auto;padding:.3rem}
       .lift button{width:1.9rem;flex:0 0 auto}
-      .hint{display:none}
-      .tag{display:none}
-      .detail{margin-top:1.8rem}
+      .hint,.tag{display:none}
+      .stage-bar .btn{padding:.6rem .7rem;font-size:.58rem}
+      .tray{margin:0 -1rem;padding:.8rem 1rem}
+      .tour-bottom{grid-template-columns:minmax(0,1fr) auto;gap:.8rem}
+      .tour-bottom>div:first-child{grid-column:1/-1}
+      .room-name{font-size:2.4rem}
+      .room-line{display:none}
+      .rooms{margin-top:.8rem}
+      .rooms button{padding:.5rem .55rem;font-size:.56rem}
+      .shots button{width:4.2rem;height:2.8rem}
+      .minimap{width:10.5rem}
+      .minimap figcaption{display:none}
+      .minimap button{width:1.25rem;height:1.25rem;margin:-.625rem 0 0 -.625rem;font-size:.5rem}
+      .stage.is-zoom .brand-m{display:none}
+      .foot{padding-bottom:1.4rem}
     }
-    @media (min-width:861px){ .brand-mobile{display:none} }
-    @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+    @media (min-width:861px){.brand-m{display:none}}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{transition:none!important;animation:none!important}
+      .tour-media img.is-on{transform:none}
+    }
   </style>
 </head>
 <body>
   <div class="page">
-    <aside class="panel">
-      <div class="panel-inner">
+    <aside class="panel" id="panel">
+      <div class="panel-body">
         <a class="brand" href="/" aria-label="Cinnamon Studio — voltar ao site"><b>CINNAMON</b><span>STUDIO</span></a>
+        <nav class="crumbs" id="crumbs" aria-label="Onde você está"></nav>
 
-        <div style="margin-top:clamp(2rem,6vh,4.5rem)">
-          <p class="eyebrow">Escolha seu andar</p>
+        <!-- 1 · torre -->
+        <section class="view" id="vTower">
+          <p class="eyebrow">Escolha seu studio</p>
           <h1>Qual andar é o seu?</h1>
-          <p class="lead">Passe o cursor pela torre e clique no andar que você quer conhecer. No celular, toque na foto ou nos números.</p>
-        </div>
+          <p class="lead">Passe o cursor pela torre e clique em um andar. No celular, toque na foto ou nos números.</p>
+          <ol class="steps">
+            <li><b>01</b>Clique no andar para chegar mais perto da fachada.</li>
+            <li><b>02</b>Escolha um studio e compare até três lado a lado.</li>
+            <li><b>03</b>Entre no studio e passe por cada ambiente.</li>
+          </ol>
+        </section>
 
-        <section class="detail" aria-live="polite" aria-label="Andar selecionado">
-          <div class="floor-head">
-            <div class="floor-num is-empty" id="floorNum">—</div>
-            <div class="floor-label">
-              <span class="eyebrow">Andar</span>
-              <small id="floorSub">Nenhum andar escolhido</small>
-            </div>
+        <!-- 2 · andar -->
+        <section class="view" id="vFloor" hidden>
+          <p class="eyebrow" id="fEyebrow">Andar</p>
+          <h2 id="fTitle">Studios deste andar</h2>
+          <p class="lead">Toque em um número na fachada ou na lista. Todos têm a mesma planta: o que muda é o andar, a fachada e a posição.</p>
+          <div class="units" id="units"></div>
+          <!-- AJUSTAR: quantidade e numeração por andar seguem a fachada da imagem; trocar pela tabela oficial -->
+          <p class="note">Quantidade e numeração dos studios ilustrativas, a partir da fachada visível na imagem.</p>
+        </section>
+
+        <!-- 3 · studio -->
+        <section class="view" id="vStudio" hidden>
+          <p class="eyebrow" id="sEyebrow">Studio</p>
+          <div class="big">
+            <div class="big-num" id="sCode">—</div>
+            <div><span class="eyebrow">Studio</span><small id="sSub"></small></div>
           </div>
-          <dl>
-            <dt>Studio</dt><dd>29,92 m²</dd>
-            <dt>Interno</dt><dd>Studio com 22,44 m²</dd>
-            <dt>Sacada</dt><dd>Sacada com 7,48 m²</dd>
-            <!-- AJUSTAR: disponibilidade e preço por andar vêm da tabela da incorporadora (objeto ANDARES no script) -->
-            <dt>Disponibilidade</dt><dd id="floorStatus">Sob consulta</dd>
-            <dt>Valor</dt><dd id="floorPrice">Sob consulta</dd>
-          </dl>
-          <a class="cta" id="cta" href="/#contato" aria-disabled="true">Tenho interesse neste andar <i aria-hidden="true">→</i></a>
+          <dl class="specs" id="sSpecs"></dl>
+          <div class="actions">
+            <button class="btn primary" id="enterBtn" type="button">Entrar no studio <i aria-hidden="true">→</i></button>
+            <button class="btn ghost" id="cmpBtn" type="button" aria-pressed="false">Comparar</button>
+            <button class="btn" id="leadBtn" type="button">Tenho interesse</button>
+          </div>
+          <figure class="plan-thumb"><img src="/img/planta-1300.webp" width="1300" height="643" loading="lazy" decoding="async" alt="Planta humanizada do studio vista de cima: sacada com mesa e poltronas, cama de casal ao centro, cozinha linear e banheiro ao fundo."></figure>
+          <p class="note">Imagens meramente ilustrativas.</p>
         </section>
       </div>
 
+      <div class="tray" id="tray" hidden>
+        <div class="tray-chips" id="trayChips"></div>
+        <button class="btn primary" id="trayGo" type="button">Comparar</button>
+      </div>
       <div class="foot">
         <span>Imagens meramente ilustrativas.</span>
         <a href="/">Voltar ao site</a>
@@ -144,137 +284,518 @@
     </aside>
 
     <div class="stage" id="stage">
-      <a class="brand brand-mobile" href="/" aria-label="Cinnamon Studio — voltar ao site"><b>CINNAMON</b><span>STUDIO</span></a>
-      <svg id="tower" viewBox="0 0 2400 2400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="towerTitle">
-        <title id="towerTitle">Torre do Cinnamon Studio ao pôr do sol, com os andares destacáveis</title>
+      <a class="brand brand-m" href="/" aria-label="Cinnamon Studio — voltar ao site"><b>CINNAMON</b><span>STUDIO</span></a>
+      <svg id="svg" viewBox="0 0 2400 2400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="svgTitle">
+        <title id="svgTitle">Torre do Cinnamon Studio ao pôr do sol, com andares e studios selecionáveis</title>
         <defs>
-          <mask id="focusMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2400" height="2400">
-            <rect width="2400" height="2400" fill="#fff"/>
-            <g id="maskHoles" fill="#000"></g>
+          <mask id="focusMask" maskUnits="userSpaceOnUse" x="-2400" y="-2400" width="7200" height="7200">
+            <rect x="-2400" y="-2400" width="7200" height="7200" fill="#fff"/>
+            <g id="holes" fill="#000"></g>
           </mask>
         </defs>
-        <image id="towerImg" href="/img/andares-torre-1400.webp" width="2400" height="2400" preserveAspectRatio="none"/>
-        <rect class="dim" width="2400" height="2400" fill="#171816" fill-opacity=".5" mask="url(#focusMask)"/>
-        <g id="floors"></g>
+        <g id="world">
+          <image id="towerImg" href="/img/andares-torre-1400.webp" width="2400" height="2400" preserveAspectRatio="none"/>
+          <rect class="dim" x="-2400" y="-2400" width="7200" height="7200" fill="#171816" fill-opacity=".55" mask="url(#focusMask)"/>
+          <g id="floors"></g>
+          <g id="bays"></g>
+          <g id="pins"></g>
+        </g>
       </svg>
-      <div class="tag" id="tag" aria-hidden="true">Andar —</div>
+      <div class="stage-bar" id="stageBar" hidden>
+        <button class="btn" id="backBtn" type="button"><i aria-hidden="true">←</i> Torre inteira</button>
+        <button class="btn" id="wingBtn" type="button">Outra fachada</button>
+      </div>
+      <div class="curtain" id="curtain"></div>
+      <div class="tag" id="tag" aria-hidden="true"></div>
       <nav class="lift" id="lift" aria-label="Andares"></nav>
       <p class="hint" id="hint">Passe o cursor pela torre</p>
     </div>
   </div>
 
+  <!-- comparar -->
+  <dialog id="cmpDlg" aria-labelledby="cmpTitle">
+    <div class="dlg-head">
+      <div><p class="eyebrow">Comparar studios</p><h2 id="cmpTitle" style="margin-bottom:0">Lado a lado</h2></div>
+      <button class="x" type="button" data-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="dlg-body">
+      <table class="cmp" id="cmpTable"></table>
+      <p class="note">Os studios têm a mesma planta e a mesma área. As linhas marcadas mostram o que muda entre eles.</p>
+    </div>
+  </dialog>
+
+  <!-- interesse -->
+  <dialog id="leadDlg" aria-labelledby="leadTitle" style="max-width:30rem">
+    <div class="dlg-head">
+      <div><p class="eyebrow" id="leadEyebrow">Studio</p><h2 id="leadTitle" style="margin-bottom:0">Quero este studio</h2></div>
+      <button class="x" type="button" data-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="dlg-body">
+      <form class="form" method="POST" action="/api/lead" data-form="lead">
+        <input type="hidden" name="origem" value="andares">
+        <input type="hidden" name="andar" id="fAndar">
+        <input type="hidden" name="studio" id="fStudio">
+        <input type="hidden" name="fachada" id="fFachada">
+        <div><label for="lNome">Nome</label><input id="lNome" name="nome" autocomplete="name" required></div>
+        <div><label for="lWhats">WhatsApp</label><input id="lWhats" name="whatsapp" autocomplete="tel" inputmode="tel" required></div>
+        <div><label for="lEmail">E-mail</label><input id="lEmail" type="email" name="email" autocomplete="email"></div>
+        <div>
+          <label for="lPerfil">Você é investidor ou corretor?</label>
+          <select id="lPerfil" name="perfil" required>
+            <option value="">Selecione</option>
+            <option value="investidor">Investidor</option>
+            <option value="corretor">Corretor</option>
+          </select>
+        </div>
+        <label class="form__consent"><input type="checkbox" name="consentimento" required><span>Autorizo o contato do Cinnamon Studio sobre este empreendimento. Você pode pedir o descadastramento a qualquer momento.</span></label>
+        <button class="btn primary form__submit" type="submit">Enviar interesse</button>
+        <p class="form__msg" data-role="msg" hidden></p>
+        <p hidden data-role="sucesso">Recebemos. Um consultor vai falar com você sobre este studio.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- dentro do studio -->
+  <div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="roomName" hidden>
+    <div class="tour-media" id="tourMedia"><img alt=""><img alt=""></div>
+    <div class="tour-top">
+      <p class="tour-title" id="tourTitle"></p>
+      <button class="btn" id="tourClose" type="button" style="background:rgba(23,24,22,.6)">Sair do studio</button>
+    </div>
+    <div></div>
+    <div class="tour-bottom">
+      <div>
+        <p class="tour-count" id="tourCount"></p>
+        <h2 class="room-name" id="roomName"></h2>
+        <p class="room-line" id="roomLine"></p>
+        <div class="rooms" id="rooms"></div>
+        <div class="shots" id="shots" aria-label="Fotos deste ambiente"></div>
+      </div>
+      <div style="display:grid;gap:.8rem;justify-items:end">
+        <figure class="minimap" id="minimap">
+          <figcaption>Você está aqui</figcaption>
+          <img src="/img/planta-1300.webp" width="1300" height="643" alt="Planta do studio com os ambientes marcados">
+        </figure>
+        <div class="tour-nav">
+          <button type="button" id="prevRoom" aria-label="Ambiente anterior">←</button>
+          <button type="button" id="nextRoom" aria-label="Próximo ambiente">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="/js/forms.js" defer></script>
 <script>
 (() => {
-  // Polígonos medidos sobre o render "CINNAMON - Render 2" (viewBox 2400×2400).
-  // 15 andares contados na imagem, nas duas alas. AJUSTAR: confirmar com o arquiteto a numeração real dos pavimentos.
-  const FLOORS = [{"n":1,"r":"1395,1996 2047,2027 2047,1936 1396,1883","l":"940,2025 302,2067 302,1980 940,1920"},{"n":2,"r":"1396,1883 2047,1936 2047,1846 1396,1769","l":"940,1920 302,1980 302,1892 941,1815"},{"n":3,"r":"1396,1769 2047,1846 2047,1755 1397,1656","l":"941,1815 302,1892 302,1804 941,1710"},{"n":4,"r":"1397,1656 2047,1755 2047,1665 1397,1544","l":"941,1710 302,1804 302,1716 942,1605"},{"n":5,"r":"1397,1544 2047,1665 2047,1574 1398,1431","l":"942,1605 302,1716 302,1628 942,1500"},{"n":6,"r":"1398,1431 2047,1574 2047,1484 1398,1319","l":"942,1500 302,1628 302,1540 943,1394"},{"n":7,"r":"1398,1319 2047,1484 2047,1394 1399,1206","l":"943,1394 302,1540 302,1452 943,1289"},{"n":8,"r":"1399,1206 2047,1394 2047,1304 1399,1094","l":"943,1289 302,1452 301,1363 943,1183"},{"n":9,"r":"1399,1094 2047,1304 2047,1215 1400,982","l":"943,1183 301,1363 301,1275 944,1077"},{"n":10,"r":"1400,982 2047,1215 2047,1125 1400,870","l":"944,1077 301,1275 301,1186 944,971"},{"n":11,"r":"1400,870 2047,1125 2047,1035 1401,759","l":"944,971 301,1186 301,1097 945,865"},{"n":12,"r":"1401,759 2047,1035 2047,946 1401,647","l":"945,865 301,1097 301,1009 945,758"},{"n":13,"r":"1401,647 2047,946 2047,856 1402,536","l":"945,758 301,1009 301,920 946,652"},{"n":14,"r":"1402,536 2047,856 2047,767 1402,425","l":"946,652 301,920 301,831 946,545"},{"n":15,"r":"1402,425 2047,767 2047,678 1402,314","l":"946,545 301,831 301,742 946,438"}];
+  /* ===== Geometria =====
+     Homografias medidas sobre "CINNAMON - Render 2" (viewBox 2400×2400):
+     (u, andar) → pixel, uma por fachada. u vai de 0 (junto ao núcleo) a 1 (ponta da torre).
+     15 andares contados na imagem. AJUSTAR: confirmar com o arquiteto. */
+  const FLOORS = 15;
+  const H = {
+    L: [-541.328213783, -0.236990155, 939.575949367, 415.273277075, -106.023206751, 2129.599156118, 0.181744023, -0.000703235, 1],
+    R: [1164.183977982, 1.588052754, 1394.494181536, 537.702911079, -111.971628062, 2109.520115261, 0.249964905, 0.000775795, 1]
+  };
+  const U1 = { L: 1.07, R: 1 };
+  const BAYS = { L: 8, R: 10 };
+  const FACADE = { L: "Fachada A", R: "Fachada B" }; // AJUSTAR: trocar pela orientação real (ex.: "Vista para o lago")
 
-  // AJUSTAR: preencher com a tabela real. Ex.: { 12: { status: "Disponível", price: "R$ …" } }
-  const ANDARES = {};
+  // AJUSTAR: tabela oficial por studio. Ex.: { "1205": { status: "Disponível", price: "R$ 600.000" } }
+  const STUDIOS = {};
 
+  const proj = (w, u, k) => { const h = H[w], d = h[6]*u + h[7]*k + h[8]; return [(h[0]*u + h[1]*k + h[2]) / d, (h[3]*u + h[4]*k + h[5]) / d]; };
+  const quad = (w, u0, u1, k0, k1) => [proj(w,u0,k0), proj(w,u1,k0), proj(w,u1,k1), proj(w,u0,k1)];
+  const pts = (q) => q.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const bbox = (q) => { const xs = q.map(p => p[0]), ys = q.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+
+  function studiosOf(k, w) {
+    const n = BAYS[w], out = [];
+    for (let i = 0; i < n; i++) {
+      const u0 = U1[w] * i / n, u1 = U1[w] * (i + 1) / n;
+      const pos = w === "L" ? n - i : BAYS.L + i + 1;
+      const code = String(k * 100 + pos);
+      const where = i === n - 1 ? "Ponta da torre" : i === 0 ? "Junto ao núcleo" : "Meio da fachada";
+      out.push({ code, k, w, pos, where, q: quad(w, u0 + .004, u1 - .004, k, k + 1), c: proj(w, (u0 + u1) / 2, k + .5) });
+    }
+    return w === "L" ? out.reverse() : out;
+  }
+  const studioByCode = (code) => { const k = Math.floor(+code / 100), pos = +code % 100, w = pos <= BAYS.L ? "L" : "R"; return studiosOf(k, w).find(s => s.code === code); };
+  const info = (s) => STUDIOS[s.code] || {};
+
+  /* ===== DOM ===== */
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
-  const stage = $("stage"), gFloors = $("floors"), holes = $("maskHoles"), tag = $("tag"), lift = $("lift"), hint = $("hint");
+  const stage = $("stage"), svg = $("svg"), world = $("world"), gFloors = $("floors"), gBays = $("bays"), gPins = $("pins"), holes = $("holes");
+  const tag = $("tag"), lift = $("lift"), hint = $("hint");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const el = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 
-  if (window.innerWidth > 860 && (window.devicePixelRatio || 1) * Math.min(innerHeight, innerWidth * .68) > 1100) {
-    const hi = new Image(); hi.src = "/img/andares-torre-2400.webp";
-    hi.onload = () => $("towerImg").setAttribute("href", hi.src);
-  }
+  const state = { mode: "tower", k: null, w: "R", studio: null, hover: null, hoverStudio: null, scale: 1, compare: [] };
 
-  const shapes = {}, liftBtns = {};
-  FLOORS.forEach(({ n, r, l }) => {
-    const g = document.createElementNS(NS, "g");
-    g.dataset.n = n;
-    [r, l].forEach((pts) => {
-      const p = document.createElementNS(NS, "polygon");
-      p.setAttribute("points", pts); p.setAttribute("class", "floor");
+  /* andares */
+  const floorShapes = {};
+  for (let k = 1; k <= FLOORS; k++) {
+    const g = el("g", { "data-k": k });
+    ["L", "R"].forEach((w) => {
+      const p = el("polygon", { points: pts(quad(w, 0, U1[w], k, k + 1)), class: "floor", "data-w": w });
       g.appendChild(p);
     });
-    gFloors.appendChild(g);
-    shapes[n] = [...g.children];
-  });
-  for (let n = FLOORS.length; n >= 1; n--) {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = n; b.dataset.n = n;
-    b.setAttribute("aria-label", `Andar ${n}`); b.setAttribute("aria-pressed", "false");
-    lift.appendChild(b); liftBtns[n] = b;
+    gFloors.appendChild(g); floorShapes[k] = [...g.children];
   }
-  if (window.innerWidth <= 860) [...lift.children].reverse().forEach((b) => lift.appendChild(b));
+  const liftBtns = {};
+  const mobile = () => innerWidth <= 860;
+  for (let k = FLOORS; k >= 1; k--) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = k; b.dataset.k = k;
+    b.setAttribute("aria-label", `Andar ${k}`); b.setAttribute("aria-pressed", "false");
+    lift.appendChild(b); liftBtns[k] = b;
+  }
+  if (mobile()) [...lift.children].reverse().forEach((b) => lift.appendChild(b));
 
-  let hover = null, active = null;
+  /* ===== imagem em alta quando aproxima ===== */
+  let hiLoaded = false;
+  function loadHi() {
+    if (hiLoaded) return; hiLoaded = true;
+    const big = (devicePixelRatio || 1) * svg.clientWidth > 900 ? "/img/andares-torre-4000.webp" : "/img/andares-torre-2400.webp";
+    const img = new Image(); img.src = big; img.onload = () => $("towerImg").setAttribute("href", big);
+  }
 
+  /* ===== câmera ===== */
+  function camera(box, pad = .1) {
+    let s = 1, tx = 0, ty = 0;
+    if (box) {
+      const [x0, y0, x1, y1] = box, bw = x1 - x0, bh = y1 - y0;
+      s = Math.min(2400 / (bw * (1 + pad * 2)), 2400 / (bh * (1 + pad * 2)), 9);
+      tx = 1200 - s * (x0 + bw / 2); ty = 1200 - s * (y0 + bh / 2);
+    }
+    state.scale = s;
+    world.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    svg.classList.toggle("zoomed", s > 1);
+  }
+  const floorBox = (k, w) => bbox([...quad(w, 0, U1[w], k - .7, k + 1.7)]);
+
+  /* ===== desenho ===== */
   function paint() {
-    const focus = hover ?? active;
-    Object.entries(shapes).forEach(([n, ps]) => {
-      n = +n;
+    const { mode, k, w, studio, hover, hoverStudio } = state;
+    Object.entries(floorShapes).forEach(([kk, ps]) => {
+      kk = +kk;
       ps.forEach((p) => {
-        p.classList.toggle("is-on", n === hover && n !== active);
-        p.classList.toggle("is-active", n === active);
+        p.classList.toggle("is-on", mode === "tower" && kk === hover && kk !== k);
+        p.classList.toggle("is-active", mode === "tower" && kk === k);
+        p.style.pointerEvents = mode === "tower" || kk !== k || p.dataset.w !== w ? "" : "none";
       });
-      liftBtns[n].classList.toggle("is-on", n === hover);
-      liftBtns[n].setAttribute("aria-pressed", String(n === active));
+      liftBtns[kk].classList.toggle("is-on", kk === hover);
+      liftBtns[kk].setAttribute("aria-pressed", String(kk === k));
+    });
+    gBays.querySelectorAll(".bay").forEach((b) => {
+      const c = b.dataset.code;
+      b.classList.toggle("is-on", c === hoverStudio);
+      b.classList.toggle("is-active", studio && c === studio.code);
+      b.classList.toggle("is-compare", state.compare.includes(c));
+    });
+    gPins.querySelectorAll(".pin").forEach((p) => {
+      const c = p.dataset.code;
+      p.classList.toggle("is-on", c === hoverStudio);
+      p.classList.toggle("is-active", studio && c === studio.code);
+    });
+    document.querySelectorAll(".unit").forEach((u) => {
+      u.classList.toggle("is-on", u.dataset.code === hoverStudio);
+      u.setAttribute("aria-pressed", String(!!studio && u.dataset.code === studio.code));
     });
     holes.innerHTML = "";
-    if (focus) shapes[focus].forEach((p) => { const c = document.createElementNS(NS, "polygon"); c.setAttribute("points", p.getAttribute("points")); holes.appendChild(c); });
+    let focus = null;
+    if (mode === "tower" && (hover || k)) focus = floorShapes[hover || k].map((p) => p.getAttribute("points"));
+    if (mode !== "tower") focus = studio && mode === "studio" ? [pts(studio.q)] : [pts(quad(w, 0, U1[w], k, k + 1))];
+    if (focus) focus.forEach((pp) => holes.appendChild(el("polygon", { points: pp })));
     stage.classList.toggle("has-focus", !!focus);
   }
 
-  function select(n, { push = true } = {}) {
-    active = n; paint();
-    const d = ANDARES[n] || {};
-    const num = $("floorNum");
-    num.textContent = String(n).padStart(2, "0"); num.classList.remove("is-empty");
-    $("floorSub").textContent = n === FLOORS.length ? "Último andar da torre" : `${n}º andar`;
-    $("floorStatus").textContent = d.status || "Sob consulta";
-    $("floorPrice").textContent = d.price || "Sob consulta";
-    const cta = $("cta");
-    cta.href = `/?andar=${n}#contato`; cta.removeAttribute("aria-disabled");
-    if (push) history.replaceState(null, "", `?andar=${n}`);
+  function drawBays() {
+    gBays.innerHTML = ""; gPins.innerHTML = "";
+    if (state.mode === "tower") return;
+    const list = studiosOf(state.k, state.w);
+    const r = 15 / (state.scale * (svg.clientWidth / 2400 || 1));
+    list.forEach((s) => {
+      gBays.appendChild(el("polygon", { points: pts(s.q), class: "bay", "data-code": s.code }));
+      const pin = el("g", { class: "pin", "data-code": s.code, transform: `translate(${s.c[0].toFixed(1)} ${s.c[1].toFixed(1)})` });
+      pin.appendChild(el("circle", { r: r.toFixed(2) }));
+      const t = el("text", { "font-size": (r * .78).toFixed(2) }); t.textContent = String(s.pos).padStart(2, "0");
+      pin.appendChild(t); gPins.appendChild(pin);
+    });
   }
 
-  function setHover(n) { if (hover === n) return; hover = n; paint(); }
+  /* ===== painel ===== */
+  const views = { tower: $("vTower"), floor: $("vFloor"), studio: $("vStudio") };
+  function showView(name) {
+    Object.entries(views).forEach(([n, v]) => { v.hidden = n !== name; });
+    const c = $("crumbs"); c.innerHTML = "";
+    const add = (label, fn, current) => {
+      if (current) { const s = document.createElement("span"); s.textContent = label; s.setAttribute("aria-current", "page"); c.appendChild(s); return; }
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = fn; c.appendChild(b);
+    };
+    add("Torre", toTower, name === "tower");
+    if (name !== "tower") add(`Andar ${state.k} · ${FACADE[state.w]}`, () => toFloor(state.k, state.w), name === "floor");
+    if (name === "studio") add(`Studio ${state.studio.code}`, null, true);
+    $("stageBar").hidden = name === "tower";
+    stage.classList.toggle("is-zoom", name !== "tower");
+    hint.textContent = name === "tower" ? "Passe o cursor pela torre" : name === "floor" ? "Escolha um número na fachada" : "Entre no studio pelo painel";
+  }
 
+  function renderUnits() {
+    $("fEyebrow").textContent = `Andar ${state.k} · ${FACADE[state.w]}`;
+    $("fTitle").textContent = `${BAYS[state.w]} studios nesta fachada`;
+    const box = $("units"); box.innerHTML = "";
+    studiosOf(state.k, state.w).forEach((s) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "unit"; b.dataset.code = s.code; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<span class="unit-code">${s.code}</span><span class="unit-meta">${s.where} · <i>${info(s).status || "Sob consulta"}</i></span>`;
+      box.appendChild(b);
+    });
+  }
+
+  function specRows(s) {
+    return [
+      ["Andar", `${s.k}º andar`],
+      ["Fachada", FACADE[s.w]],
+      ["Posição", s.where],
+      ["Área", "29,92 m²"],
+      ["Interno", "Studio com 22,44 m²"],
+      ["Sacada", "Sacada com 7,48 m²"],
+      ["Disponibilidade", info(s).status || "Sob consulta"],
+      ["Valor", info(s).price || "Sob consulta"]
+    ];
+  }
+  function renderStudio() {
+    const s = state.studio;
+    $("sEyebrow").textContent = `Andar ${s.k} · ${FACADE[s.w]}`;
+    $("sCode").textContent = s.code;
+    $("sSub").textContent = s.where;
+    $("sSpecs").innerHTML = specRows(s).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+    const on = state.compare.includes(s.code);
+    $("cmpBtn").setAttribute("aria-pressed", String(on));
+    $("cmpBtn").textContent = on ? "Na comparação ✓" : "Comparar";
+  }
+
+  function syncUrl() {
+    const q = new URLSearchParams();
+    if (state.k) q.set("andar", state.k);
+    if (state.mode !== "tower") q.set("fachada", state.w === "L" ? "a" : "b");
+    if (state.studio && state.mode === "studio") q.set("studio", state.studio.code);
+    history.replaceState(null, "", q.toString() ? `?${q}` : location.pathname);
+  }
+
+  /* ===== transições ===== */
+  function toTower() {
+    state.mode = "tower"; state.studio = null; state.hoverStudio = null;
+    camera(null); drawBays(); showView("tower"); paint(); syncUrl();
+  }
+  function toFloor(k, w) {
+    state.mode = "floor"; state.k = k; state.w = w || state.w; state.studio = null;
+    loadHi(); camera(floorBox(state.k, state.w));
+    drawBays(); renderUnits(); showView("floor"); paint(); syncUrl();
+    hint.style.opacity = 1;
+  }
+  function toStudio(code) {
+    const s = studioByCode(code); if (!s) return;
+    if (state.k !== s.k || state.w !== s.w || state.mode === "tower") { state.k = s.k; state.w = s.w; loadHi(); camera(floorBox(s.k, s.w)); drawBays(); renderUnits(); }
+    state.mode = "studio"; state.studio = s;
+    renderStudio(); showView("studio"); paint(); syncUrl();
+  }
+
+  /* ===== eventos do palco ===== */
+  const kOf = (e) => { const g = e.target.closest && e.target.closest("g[data-k]"); return g ? +g.dataset.k : null; };
   gFloors.addEventListener("pointerover", (e) => {
-    const g = e.target.closest("g[data-n]"); if (!g) return;
-    setHover(+g.dataset.n); tag.textContent = `Andar ${g.dataset.n}`; tag.classList.add("is-on");
-    hint.classList.add("is-gone");
+    const k = kOf(e); if (!k) return;
+    state.hover = k; paint();
+    tag.textContent = `Andar ${k}`; tag.classList.add("is-on"); hint.style.opacity = 0;
   });
   gFloors.addEventListener("pointerout", (e) => {
     if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#floors")) return;
-    setHover(null); tag.classList.remove("is-on");
+    state.hover = null; paint(); tag.classList.remove("is-on");
+  });
+  gFloors.addEventListener("click", (e) => {
+    const k = kOf(e); if (!k) return;
+    const w = e.target.dataset.w || state.w;
+    state.hover = null; tag.classList.remove("is-on"); toFloor(k, w);
+  });
+  const codeOf = (e) => { const t = e.target.closest && e.target.closest("[data-code]"); return t ? t.dataset.code : null; };
+  [gBays, gPins].forEach((g) => {
+    g.addEventListener("pointerover", (e) => {
+      const c = codeOf(e); if (!c) return;
+      state.hoverStudio = c; paint();
+      tag.textContent = `Studio ${c}`; tag.classList.add("is-on");
+    });
+    g.addEventListener("pointerout", () => { state.hoverStudio = null; paint(); tag.classList.remove("is-on"); });
+    g.addEventListener("click", (e) => { const c = codeOf(e); if (c) toStudio(c); });
   });
   stage.addEventListener("pointermove", (e) => {
     if (!canHover) return;
     const r = stage.getBoundingClientRect();
     tag.style.transform = `translate(${e.clientX - r.left + 18}px, ${e.clientY - r.top - 34}px)`;
   });
-  gFloors.addEventListener("click", (e) => {
-    const g = e.target.closest("g[data-n]"); if (g) select(+g.dataset.n);
-  });
+  $("units").addEventListener("click", (e) => { const c = codeOf(e); if (c) toStudio(c); });
+  $("units").addEventListener("pointerover", (e) => { const c = codeOf(e); if (c) { state.hoverStudio = c; paint(); } });
+  $("units").addEventListener("pointerleave", () => { state.hoverStudio = null; paint(); });
 
-  lift.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(+b.dataset.n); });
-  lift.addEventListener("pointerover", (e) => { const b = e.target.closest("button"); if (b && canHover) setHover(+b.dataset.n); });
-  lift.addEventListener("pointerleave", () => setHover(null));
+  lift.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) toFloor(+b.dataset.k, state.w); });
+  lift.addEventListener("pointerover", (e) => { const b = e.target.closest("button"); if (b && canHover && state.mode === "tower") { state.hover = +b.dataset.k; paint(); } });
+  lift.addEventListener("pointerleave", () => { if (state.hover) { state.hover = null; paint(); } });
   lift.addEventListener("keydown", (e) => {
     if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
     e.preventDefault();
     const up = e.key === "ArrowUp" || e.key === "ArrowRight";
-    const n = Math.min(FLOORS.length, Math.max(1, (active || 0) + (up ? 1 : -1)));
-    select(n); liftBtns[n].focus();
+    const k = Math.min(FLOORS, Math.max(1, (state.k || 0) + (up ? 1 : -1)));
+    toFloor(k, state.w); liftBtns[k].focus();
+  });
+  $("backBtn").onclick = toTower;
+  $("wingBtn").onclick = () => toFloor(state.k, state.w === "L" ? "R" : "L");
+  addEventListener("resize", () => { if (state.mode !== "tower") drawBays(), paint(); });
+
+  /* ===== comparar ===== */
+  function renderTray() {
+    const t = $("tray"); t.hidden = state.compare.length === 0;
+    $("trayChips").innerHTML = state.compare.map((c) => `<button class="chip" type="button" data-code="${c}" aria-label="Tirar o studio ${c} da comparação">${c} <span aria-hidden="true">✕</span></button>`).join("");
+    $("trayGo").textContent = `Comparar (${state.compare.length})`;
+    $("trayGo").disabled = state.compare.length < 2;
+    $("trayGo").style.opacity = state.compare.length < 2 ? .4 : 1;
+  }
+  function toggleCompare(code) {
+    const i = state.compare.indexOf(code);
+    if (i >= 0) state.compare.splice(i, 1);
+    else { if (state.compare.length >= 3) state.compare.shift(); state.compare.push(code); }
+    renderTray(); paint(); if (state.studio) renderStudio();
+  }
+  $("cmpBtn").onclick = () => toggleCompare(state.studio.code);
+  $("trayChips").addEventListener("click", (e) => { const c = codeOf(e); if (c) toggleCompare(c); });
+  $("trayGo").onclick = () => {
+    const list = state.compare.map(studioByCode);
+    const rows = specRows(list[0]).map(([label], i) => {
+      const vals = list.map((s) => specRows(s)[i][1]);
+      const differs = new Set(vals).size > 1;
+      return `<tr class="${differs ? "differs" : "same"}"><th scope="row">${label}</th>${vals.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+    }).join("");
+    $("cmpTable").innerHTML =
+      `<thead><tr><th scope="col"><span class="eyebrow">Studio</span></th>${list.map((s) => `<th scope="col">${s.code}</th>`).join("")}</tr></thead>` +
+      `<tbody>${rows}<tr><th scope="row">Ver</th>${list.map((s) => `<td><button class="btn" type="button" data-enter="${s.code}">Entrar</button></td>`).join("")}</tr></tbody>`;
+    $("cmpDlg").showModal();
+  };
+  $("cmpTable").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-enter]"); if (!b) return;
+    $("cmpDlg").close(); toStudio(b.dataset.enter); enterStudio();
+  });
+  document.querySelectorAll("dialog [data-close]").forEach((b) => b.onclick = () => b.closest("dialog").close());
+  document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+
+  /* ===== interesse ===== */
+  $("leadBtn").onclick = () => {
+    const s = state.studio;
+    $("leadEyebrow").textContent = `Studio ${s.code} · Andar ${s.k}`;
+    $("fAndar").value = s.k; $("fStudio").value = s.code; $("fFachada").value = FACADE[s.w];
+    $("leadDlg").showModal();
+  };
+
+  /* ===== dentro do studio ===== */
+  const src = (name, size) => `/img/${name}-${name.startsWith("deperto") ? (size === "big" ? 1600 : 960) : (size === "big" ? 1920 : 960)}.webp`;
+  const ROOMS = [
+    { name: "Sacada", line: "Sacada com 7,48 m²", spot: [14, 49], shots: [
+      ["studio-02", "Sacada integrada ao studio, com mesa de trabalho, poltronas e plantas."],
+      ["deperto-sacada", "Vista de dentro do studio para a sacada, com mesa, cadeiras e vegetação ao fundo."] ] },
+    { name: "Quarto", line: "Conforto e praticidade.", spot: [47, 62], shots: [
+      ["studio-03", "Cama de casal com armário de portas de vidro e forro de madeira ripada."],
+      ["studio-05", "Vista da cama em direção à sacada, com TV suspensa e armário."],
+      ["deperto-cabeceira", "Detalhe do forro de madeira ripada e da TV suspensa sobre a cama."] ] },
+    { name: "Cozinha", line: "Ambientes integrados.", spot: [47, 17], shots: [
+      ["studio-04", "Cozinha linear com bancada escura, cooktop e mesa redonda de madeira."],
+      ["deperto-bancada", "Detalhe da bancada da cozinha com cuba e torneira."],
+      ["deperto-mesa", "Mesa de tronco de madeira em frente à cozinha."] ] },
+    { name: "Entrada", line: "Uso inteligente do espaço.", spot: [80, 30], shots: [
+      ["studio-01", "Vista da entrada do studio: cozinha à esquerda, cama e sacada ao fundo."],
+      ["studio-06", "Corredor com armários do chão ao teto levando à sacada."] ] },
+    { name: "Banheiro", line: "Cada ambiente pensado para simplificar sua rotina.", spot: [80, 66], shots: [
+      ["banho-01", "Banheiro com bancada escura suspensa, espelho e revestimento amadeirado."],
+      ["banho-02", "Banheiro visto de outro ângulo, com nicho e bancada."],
+      ["deperto-espelho-longe", "Espelho e bancada do banheiro."],
+      ["deperto-nicho", "Detalhe da bancada do banheiro com iluminação embutida."],
+      ["deperto-box", "Box de vidro do banheiro."] ] }
+  ];
+  const tour = $("tour"), media = [...$("tourMedia").children];
+  let room = 0, shot = 0, front = 0, lastFocus = null;
+
+  ROOMS.forEach((r, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = r.name; b.dataset.i = i;
+    $("rooms").appendChild(b);
+    const m = document.createElement("button"); m.type = "button"; m.textContent = i + 1; m.dataset.i = i;
+    m.style.left = r.spot[0] + "%"; m.style.top = r.spot[1] + "%"; m.setAttribute("aria-label", r.name);
+    $("minimap").appendChild(m);
   });
 
-  const fromUrl = +new URLSearchParams(location.search).get("andar");
-  if (fromUrl >= 1 && fromUrl <= FLOORS.length) {
-    select(fromUrl, { push: false });
-  } else if (!reduce) {
-    // Apresenta a interação: acende os andares de baixo para cima, uma vez.
-    let n = 0;
+  function showShot(i, j) {
+    room = (i + ROOMS.length) % ROOMS.length; shot = j || 0;
+    const r = ROOMS[room], [name, alt] = r.shots[shot];
+    const next = media[1 - front];
+    next.onload = () => { media[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; };
+    next.alt = alt; next.src = src(name, mobile() ? "small" : "big");
+    $("roomName").textContent = r.name; $("roomLine").textContent = r.line;
+    $("tourCount").textContent = `${String(room + 1).padStart(2, "0")} / ${String(ROOMS.length).padStart(2, "0")}`;
+    [...$("rooms").children].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
+    [...$("minimap").querySelectorAll("button")].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
+    const sh = $("shots"); sh.innerHTML = "";
+    r.shots.forEach(([n, a], k) => {
+      const b = document.createElement("button"); b.type = "button"; b.dataset.j = k; b.setAttribute("aria-label", a); b.setAttribute("aria-current", String(k === shot));
+      b.innerHTML = `<img src="${src(n, "small")}" alt="" loading="lazy">`; sh.appendChild(b);
+    });
+  }
+  $("rooms").onclick = (e) => { const b = e.target.closest("button"); if (b) showShot(+b.dataset.i); };
+  $("minimap").onclick = (e) => { const b = e.target.closest("button"); if (b) showShot(+b.dataset.i); };
+  $("shots").onclick = (e) => { const b = e.target.closest("button"); if (b) showShot(room, +b.dataset.j); };
+  $("prevRoom").onclick = () => showShot(room - 1);
+  $("nextRoom").onclick = () => showShot(room + 1);
+
+  function enterStudio() {
+    const s = state.studio; if (!s) return;
+    lastFocus = document.activeElement;
+    $("tourTitle").innerHTML = `Andar ${s.k} · ${FACADE[s.w]}<b>Studio ${s.code}</b>`;
+    const open = () => {
+      tour.hidden = false; showShot(0);
+      requestAnimationFrame(() => tour.classList.add("is-open"));
+      document.body.style.overflow = "hidden"; $("tourClose").focus();
+    };
+    if (reduce) return open();
+    camera(bbox(s.q), .02);                      // atravessa a sacada
+    setTimeout(() => $("curtain").classList.add("is-on"), 650);
+    setTimeout(open, 1000);
+  }
+  function leaveStudio() {
+    tour.classList.remove("is-open");
+    setTimeout(() => {
+      tour.hidden = true; document.body.style.overflow = "";
+      $("curtain").classList.remove("is-on");
+      camera(floorBox(state.k, state.w));
+      if (lastFocus) lastFocus.focus();
+    }, reduce ? 0 : 500);
+  }
+  $("enterBtn").onclick = enterStudio;
+  $("tourClose").onclick = leaveStudio;
+  addEventListener("keydown", (e) => {
+    if (tour.hidden) return;
+    if (e.key === "Escape") leaveStudio();
+    if (e.key === "ArrowRight") showShot(room + 1);
+    if (e.key === "ArrowLeft") showShot(room - 1);
+  });
+
+  /* ===== início ===== */
+  showView("tower"); paint();
+  const q = new URLSearchParams(location.search);
+  const qs = q.get("studio"), qk = +q.get("andar"), qw = q.get("fachada") === "a" ? "L" : "R";
+  if (qs && studioByCode(qs)) toStudio(qs);
+  else if (qk >= 1 && qk <= FLOORS) toFloor(qk, qw);
+  else if (!reduce) {
+    let k = 0;
     const t = setInterval(() => {
-      n++;
-      if (n > FLOORS.length) { clearInterval(t); setHover(null); return; }
-      if (hover === null || hover === n - 1) setHover(n);
+      k++;
+      if (k > FLOORS || state.mode !== "tower") { clearInterval(t); if (state.mode === "tower") { state.hover = null; paint(); } return; }
+      if (state.hover === null || state.hover === k - 1) { state.hover = k; paint(); }
     }, 70);
   }
 })();

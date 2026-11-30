@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Vercel Function (Python) — recebe os leads dos formulários das páginas
-/landing e /evento-rio.
+/landing, /evento-rio e /andares.
 
 AJUSTAR antes de considerar isto "em produção": hoje o lead só é
 registrado no log da função (visível em vercel.com → Deployments →
@@ -24,6 +24,7 @@ from urllib.parse import parse_qs
 CAMPOS_OBRIGATORIOS = {
     'landing': ['nome', 'email', 'whatsapp', 'perfil'],
     'evento-rio': ['nome', 'whatsapp', 'perfil'],
+    'andares': ['nome', 'whatsapp', 'perfil'],  # /andares: chega com andar, studio e fachada
 }
 
 
