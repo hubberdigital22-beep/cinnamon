@@ -151,6 +151,26 @@
     .cmp tr.same td{color:rgba(243,238,229,.55)}
     .cmp td .btn{padding:.7rem .9rem}
 
+
+    /* ---------- entrar no studio: zoom contínuo pela sacada até dentro ---------- */
+    #world.is-diving{transition:transform 1.5s cubic-bezier(.6,0,.9,.35)}
+    #world.is-diving #pins,#world.is-diving #bays{opacity:0;transition:opacity .25s ease}
+    .enter{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
+    .enter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.7);transform-origin:var(--ox,50%) var(--oy,50%);
+      clip-path:circle(0 at var(--ox,50%) var(--oy,50%));will-change:transform,clip-path}
+    .enter.is-on img{opacity:1;transform:scale(1);clip-path:circle(150% at var(--ox,50%) var(--oy,50%));
+      transition:clip-path 1.1s cubic-bezier(.7,0,.3,1),opacity .35s ease,transform 1.9s cubic-bezier(.16,1,.3,1)}
+    .enter::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--ox,50%) var(--oy,50%),rgba(243,238,229,.55),rgba(243,238,229,0) 40%);opacity:0}
+    .enter.is-on::after{animation:enterFlash 1.2s ease-out}
+    @keyframes enterFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+    /* ---------- 360° dentro do studio ---------- */
+    .pano{position:fixed;inset:0;z-index:60;background:var(--dark-2);opacity:0;transition:opacity .6s ease}
+    .pano.is-open{opacity:1}
+    .pano iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .pano-close{position:absolute;top:clamp(1rem,2.4vw,2rem);right:clamp(1rem,2.4vw,2rem);z-index:2;background:rgba(23,24,22,.6)}
+    .tour-close{background:rgba(23,24,22,.6)}
+    .tour-close:hover{background:var(--cream);color:var(--dark-2)}
+    .tour-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
     /* ---------- tour dentro do studio ---------- */
     .tour{position:fixed;inset:0;z-index:50;background:var(--dark-2);display:grid;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .6s ease}
     .tour.is-open{opacity:1}
@@ -213,6 +233,22 @@
       .rooms{margin-top:.8rem}
       .rooms button{padding:.5rem .55rem;font-size:.56rem}
       .shots button{width:4.2rem;height:2.8rem}
+      /* celular: a foto 4k é o conteúdo. A interface vira uma faixa baixa —
+         abas numa linha que rola, sem minimapa (as abas já dizem onde se está),
+         botões do topo numa linha só */
+      .tour-top{align-items:center}
+      .tour-title{font-size:.72rem}
+      .tour-title b{font-size:1.05rem;margin-top:.2rem}
+      .tour-actions{flex-wrap:nowrap;gap:.35rem}
+      .tour-actions .btn{padding:.75rem .9rem;font-size:.58rem;letter-spacing:.18em;white-space:nowrap;min-height:2.75rem}
+      .tour-actions .lg{display:none}
+      .tour-title{white-space:nowrap}
+      .tour-media::after{background:linear-gradient(180deg,rgba(23,24,22,.65) 0%,rgba(23,24,22,0) 16%,rgba(23,24,22,0) 58%,rgba(23,24,22,.9) 100%)}
+      .rooms{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1rem;padding-right:1rem}
+      .rooms::-webkit-scrollbar{display:none}
+      .rooms button{flex:0 0 auto;min-height:2.75rem}
+      .minimap{display:none}
+      .tour-count{color:var(--cream)}
       .minimap{width:10.5rem}
       .minimap figcaption{display:none}
       .minimap button{width:1.25rem;height:1.25rem;margin:-.625rem 0 0 -.625rem;font-size:.5rem}
@@ -355,12 +391,23 @@
     </div>
   </dialog>
 
+
+  <!-- entrar no studio: a câmera mergulha no vão da fachada e a foto do interior se abre de dentro dele -->
+  <div class="enter" id="enter" hidden aria-hidden="true"><img id="enterImg" alt="" decoding="async"></div>
+
+  <!-- Experiência 360° do site (360.html, mesmo viewer e mesmos panoramas) -->
+  <div class="pano" id="pano" role="dialog" aria-modal="true" aria-label="Experiência 360°" hidden>
+    <button class="btn pano-close" id="panoClose" type="button">Voltar ao studio</button>
+  </div>
   <!-- dentro do studio -->
   <div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="roomName" hidden>
     <div class="tour-media" id="tourMedia"><img alt=""><img alt=""></div>
     <div class="tour-top">
       <p class="tour-title" id="tourTitle"></p>
-      <button class="btn" id="tourClose" type="button" style="background:rgba(23,24,22,.6)">Sair do studio</button>
+      <div class="tour-actions">
+        <button class="btn primary" id="panoOpen" type="button"><span class="lg">Experiência </span>360°</button>
+        <button class="btn tour-close" id="tourClose" type="button">Sair<span class="lg"> do studio</span></button>
+      </div>
     </div>
     <div></div>
     <div class="tour-bottom">
@@ -696,7 +743,15 @@
   };
 
   /* ===== dentro do studio ===== */
-  const src = (name, size) => `/img/${name}-${name.startsWith("deperto") ? (size === "big" ? 1600 : 960) : (size === "big" ? 1920 : 960)}.webp`;
+  /* Tela cheia em cover: a foto precisa de pixels para a maior das duas
+     medidas (largura da tela ou altura × proporção da foto). Até 2560 px
+     serve a versão 2k; acima, a 4k (3840 px, upscale dos renders originais).
+     "small" é a miniatura de 960 px. */
+  const src = (name, size) => {
+    if (size === "small") return `/img/${name}-960.webp`;
+    const need = Math.max(innerWidth, innerHeight * 1.5) * Math.min(devicePixelRatio || 1, 2.5);
+    return `/img/${name}-${need > 2560 ? "4k" : "2k"}.webp`;
+  };
   const ROOMS = [
     { name: "Sacada", line: "Sacada com 7,48 m²", spot: [14, 49], shots: [
       ["studio-02", "Sacada integrada ao studio, com mesa de trabalho, poltronas e plantas."],
@@ -735,11 +790,14 @@
     const r = ROOMS[room], [name, alt] = r.shots[shot];
     const next = media[1 - front];
     next.onload = () => { media[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; };
-    next.alt = alt; next.src = src(name, mobile() ? "small" : "big");
+    next.alt = alt; next.src = src(name, "big");
     $("roomName").textContent = r.name; $("roomLine").textContent = r.line;
     $("tourCount").textContent = `${String(room + 1).padStart(2, "0")} / ${String(ROOMS.length).padStart(2, "0")}`;
     [...$("rooms").children].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
     [...$("minimap").querySelectorAll("button")].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
+    // as fotos em 4k pesam 200–600 KB: adianta as do ambiente atual e a primeira do próximo
+    const warm = [...r.shots.map(([n]) => n), ROOMS[(room + 1) % ROOMS.length].shots[0][0]];
+    (window.requestIdleCallback || setTimeout)(() => warm.forEach((n) => { const i = new Image(); i.decoding = "async"; i.src = src(n, "big"); }));
     const sh = $("shots"); sh.innerHTML = "";
     r.shots.forEach(([n, a], k) => {
       const b = document.createElement("button"); b.type = "button"; b.dataset.j = k; b.setAttribute("aria-label", a); b.setAttribute("aria-current", String(k === shot));
@@ -752,19 +810,66 @@
   $("prevRoom").onclick = () => showShot(room - 1);
   $("nextRoom").onclick = () => showShot(room + 1);
 
+  /* ===== entrar no studio =====
+     Um movimento só: a câmera acelera para dentro do vão do studio na fachada
+     (o mesmo #world da torre, só transform) e, no auge do zoom, a foto do
+     interior visto da sacada se abre de dentro do vão (clip-path em círculo)
+     enquanto desacelera de 1.7x para 1x. Termina no tour, na mesma foto. */
+  const ENTRY_ROOM = ROOMS.findIndex((r) => r.name === "Entrada");
+  const enter = $("enter"), enterImg = $("enterImg");
+  let entering = 0;
+
+  function openTour(i) {
+    tour.hidden = false; showShot(i);
+    requestAnimationFrame(() => tour.classList.add("is-open"));
+    document.body.style.overflow = "hidden"; $("tourClose").focus();
+  }
+  function finishEnter() {
+    if (!entering) return;
+    entering = 0;
+    openTour(ENTRY_ROOM);
+    setTimeout(() => {
+      enter.hidden = true; enter.classList.remove("is-on");
+      world.classList.remove("is-diving");
+    }, 700);
+  }
+  function dive(s) {
+    // centro do vão na tela, antes do mergulho: é dali que o interior se abre
+    const bay = gBays.querySelector(`[data-code="${s.code}"]`);
+    const r = stage.getBoundingClientRect();
+    const box = bay ? bay.getBoundingClientRect() : r;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    enter.style.setProperty("--ox", cx + "px"); enter.style.setProperty("--oy", cy + "px");
+    // mergulho: centra o vão e passa da sacada (escala 5x a de enquadrar o vão)
+    const [x0, y0, x1, y1] = bbox(s.q), bw = x1 - x0, bh = y1 - y0;
+    const fit = Math.min(2400 / bw, 2400 / bh), k = fit * 5;
+    world.classList.add("is-diving");
+    world.style.transform = `translate(${1200 - k * (x0 + bw / 2)}px, ${1200 - k * (y0 + bh / 2)}px) scale(${k})`;
+    setTimeout(() => {
+      if (!entering) return;
+      enter.hidden = false; enter.getBoundingClientRect();
+      enter.classList.add("is-on");
+    }, 650);
+    setTimeout(finishEnter, 2500);
+  }
   function enterStudio() {
     const s = state.studio; if (!s) return;
     lastFocus = document.activeElement;
     $("tourTitle").innerHTML = `Andar ${s.k} · ${FACADE[s.w]}<b>Studio ${s.code}</b>`;
-    const open = () => {
-      tour.hidden = false; showShot(0);
-      requestAnimationFrame(() => tour.classList.add("is-open"));
-      document.body.style.overflow = "hidden"; $("tourClose").focus();
+    if (reduce) return openTour(ENTRY_ROOM);
+    entering = 1;
+    loadHi();
+    enterImg.src = src(ROOMS[ENTRY_ROOM].shots[0][0], "big");
+    const go = () => {
+      const r = stage.getBoundingClientRect();
+      if (r.top < -2 || r.bottom > innerHeight + 2) {   // celular: a torre pode estar fora da tela
+        scrollTo({ top: scrollY + r.top, behavior: "smooth" });
+        return setTimeout(go, 500);
+      }
+      const ok = () => dive(s);
+      enterImg.decode ? enterImg.decode().then(ok, ok) : ok();
     };
-    if (reduce) return open();
-    camera(bbox(s.q), .02);                      // atravessa a sacada
-    setTimeout(() => $("curtain").classList.add("is-on"), 650);
-    setTimeout(open, 1000);
+    go();
   }
   function leaveStudio() {
     tour.classList.remove("is-open");
@@ -775,9 +880,29 @@
       if (lastFocus) lastFocus.focus();
     }, reduce ? 0 : 500);
   }
+
+  /* 360°: a página do site carregada só na primeira abertura */
+  const pano = $("pano");
+  function openPano() {
+    if (!pano.querySelector("iframe")) {
+      const f = document.createElement("iframe");
+      f.src = "/360.html"; f.title = "Experiência 360° do Cinnamon Studio"; f.allow = "fullscreen";
+      pano.appendChild(f);
+    }
+    pano.hidden = false; requestAnimationFrame(() => pano.classList.add("is-open"));
+    $("panoClose").focus();
+  }
+  function closePano() {
+    pano.classList.remove("is-open");
+    setTimeout(() => { pano.hidden = true; $("panoOpen").focus(); }, reduce ? 0 : 600);
+  }
+  $("panoOpen").onclick = openPano;
+  $("panoClose").onclick = closePano;
   $("enterBtn").onclick = enterStudio;
   $("tourClose").onclick = leaveStudio;
   addEventListener("keydown", (e) => {
+    if (!pano.hidden) { if (e.key === "Escape") closePano(); return; }
+    if (entering) return;
     if (tour.hidden) return;
     if (e.key === "Escape") leaveStudio();
     if (e.key === "ArrowRight") showShot(room + 1);
