@@ -189,6 +189,9 @@
     .tod-ticks button:nth-child(4){left:auto;right:0;transform:none;padding-right:0}
     .tod-ticks button[aria-current="true"],.tod-ticks button:hover{color:var(--cream)}
     .stage .hint{bottom:calc(clamp(.75rem,1.6vw,1.5rem) + 7.2rem)}
+    .tod.is-off input,.tod.is-off .tod-ticks,.tod.is-off .tod-now{opacity:.3;cursor:not-allowed}
+    .tod.is-off .tod-ticks{display:none}
+    .tod-note{font-size:.68rem;line-height:1.4;color:rgba(243,238,229,.75);padding:.1rem 0 .3rem}
     .tour .tod{position:relative;left:auto;bottom:auto;width:min(22rem,34vw)}
     .tour-side{display:grid;gap:.8rem;justify-items:end}
     .tour-side .tod{margin-bottom:1.1rem}
@@ -804,9 +807,9 @@
       ["deperto-bancada", "Detalhe da bancada da cozinha com cuba e torneira."],
       ["deperto-mesa", "Mesa de tronco de madeira em frente à cozinha."] ] },
     { name: "Entrada", line: "Uso inteligente do espaço.", spot: [80, 30], shots: [
-      ["studio-01", "Vista da entrada do studio: cozinha à esquerda, cama e sacada ao fundo."],
+      ["studio-01", "Vista do studio a partir da sacada: cozinha à esquerda, cama à direita e, ao fundo, a porta de entrada para o corredor."],
       ["studio-06", "Corredor com armários do chão ao teto levando à sacada."] ] },
-    { name: "Banheiro", line: "Cada ambiente pensado para simplificar sua rotina.", spot: [80, 66], shots: [
+    { name: "Banheiro", line: "Cada ambiente pensado para simplificar sua rotina.", spot: [80, 66], noTod: true, shots: [
       ["banho-01", "Banheiro com bancada escura suspensa, espelho e revestimento amadeirado."],
       ["banho-02", "Banheiro visto de outro ângulo, com nicho e bancada."],
       ["deperto-espelho-longe", "Espelho e bancada do banheiro."],
@@ -832,8 +835,9 @@
     const main = imgs[name in LIT ? Math.round(tod) : 0];
     imgs.forEach((im) => { im.removeAttribute("src"); im.alt = ""; im.onload = null; });
     next.dataset.name = name; main.alt = alt;
+    todRoom(!!r.noTod);
     main.onload = () => { media[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; };
-    paintSlot(next);
+    setTod(tod);   // refaz camadas e cor do slot que entra (o banheiro, por exemplo, fica sem cor)
     $("roomName").textContent = r.name; $("roomLine").textContent = r.line;
     $("tourCount").textContent = `${String(room + 1).padStart(2, "0")} / ${String(ROOMS.length).padStart(2, "0")}`;
     [...$("rooms").children].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
@@ -904,7 +908,7 @@
     loadHi();
     const en = ROOMS[ENTRY_ROOM].shots[0][0];
     enterImg.src = src(litName(en, Math.round(tod)), "big");
-    $("enterPic").querySelector(".grade").style.display = en in LIT ? "none" : "";
+    $("enterPic").dataset.name = en; setTod(tod);
     const go = () => {
       const r = stage.getBoundingClientRect();
       if (r.top < -2 || r.bottom > innerHeight + 2) {   // celular: a torre pode estar fora da tela
@@ -964,12 +968,31 @@
   const TIMES = ["Manhã", "Tarde", "Pôr do sol", "Noite"];
   const SLUG = ["manha", "tarde", "por-do-sol", "noite"];
   const TIME_SLUG = { manha: 0, tarde: 1, "por-do-sol": 2, noite: 3 };
-  const LIT = { torre: 2, "studio-01": 1, "studio-02": 1, "studio-03": 1, "studio-04": 1, "studio-05": 1, "studio-06": 1 };
-  function litName(name, k) { return !(name in LIT) || LIT[name] === k ? name : `${name}-${SLUG[k]}`; }
+  // base = horário do render original; have = horários com variação gerada aprovada.
+  // Horário sem variação usa o original com as camadas de cor por cima.
+  const LIT = {
+    // conferidas uma a uma contra o render: só ficou a variação em que só a luz mudou
+    torre: { base: 2, have: [3] },
+    "studio-01": { base: 1, have: [0, 2, 3] }, "studio-02": { base: 1, have: [2, 3] }, "studio-03": { base: 1, have: [0] },
+    "studio-04": { base: 1, have: [0, 2, 3] }, "studio-05": { base: 1, have: [0, 2, 3] }, "studio-06": { base: 1, have: [0, 2, 3] }
+  };
+  // banheiro não tem janela: a luz é a mesma a qualquer hora, a barra fica desativada lá
+  const NO_TOD = new Set(ROOMS.filter((r) => r.noTod).flatMap((r) => r.shots.map(([n]) => n)));
+  function todRoom(off) {
+    const w = tour.querySelector(".tod"); if (!w) return;
+    w.classList.toggle("is-off", off);
+    w.querySelector("input").disabled = off;
+    w.querySelectorAll(".tod-ticks button").forEach((b) => (b.disabled = off));
+    w.querySelector(".tod-note").hidden = !off;
+  }
+  const hasLit = (name, k) => name in LIT && LIT[name].have.includes(k);
+  function litName(name, k) { return hasLit(name, k) ? `${name}-${SLUG[k]}` : name; }
   const PAINT = { cream: "var(--cream)", tan: "var(--tan)", dark: "var(--dark-3)" };
   const LAYERS = [["lift", "screen", "cream"], ["soft", "soft-light", "cream"], ["warm", "soft-light", "tan"], ["amber", "multiply", "tan"],
     ["desat", "saturation", "dark"], ["dim", "multiply", "dark"], ["vig", "normal", "vig"]];
   //            manhã tarde pôr  noite
+  // torre (render de pôr do sol) de manhã e à tarde: o original com menos saturação e mais luz
+  const GRADE_TOWER = { lift: [.1, .08, 0, 0], soft: [.35, .25, 0, 0], desat: [.7, .5, 0, 0] };
   const GRADE = { lift: [.16, 0, 0, 0], soft: [.5, 0, 0, 0], warm: [0, 0, .95, .3], amber: [0, 0, .4, .7], desat: [0, 0, 0, .25], dim: [0, 0, .12, .62], vig: [0, 0, .35, .85] };
   const graded = [];
   function gradeHTML(host) {
@@ -981,7 +1004,7 @@
       d.style.background = paint === "vig" ? "radial-gradient(ellipse at 50% 45%, rgba(23,24,22,0) 35%, rgba(23,24,22,.95) 100%)" : PAINT[paint];
       g.appendChild(d); els[n] = d;
     });
-    host.appendChild(g); graded.push(els);
+    host.appendChild(g); graded.push({ host, els, grade: GRADE });
   }
   const weight = (k) => { const i = Math.min(3, Math.floor(tod)), f = tod - i; return k === i ? 1 : k === i + 1 ? f : 0; };
   function paintSlot(m) {
@@ -989,19 +1012,27 @@
     const has = name in LIT;
     m.querySelectorAll("img").forEach((im, k) => {
       const op = has ? weight(k) : k === 0 ? 1 : 0;
-      if (op > 0 && !im.getAttribute("src")) im.src = src(has ? litName(name, k) : name, "big");
+      if (op > 0 && !im.getAttribute("src")) im.src = src(litName(name, k), "big");
       im.style.opacity = op;
     });
-    m.querySelector(".grade").style.display = has ? "none" : "";
   }
   // torre: 4 camadas <image> sobre o render; a resolução segue a do render (1400 → 2400/4000)
   const towerLayers = SLUG.map(() => { const e = el("image", { width: 2400, height: 2400, preserveAspectRatio: "none" }); $("todTower").appendChild(e); return e; });
-  const towerHref = (k) => { const b = $("towerImg").getAttribute("href"); return k === LIT.torre ? b : b.replace("andares-torre-", `andares-torre-${SLUG[k]}-`); };
+  const towerHref = (k) => { const b = $("towerImg").getAttribute("href"); return hasLit("torre", k) ? b.replace("andares-torre-", `andares-torre-${SLUG[k]}-`) : b; };
   function setHref(e, h) {
     if (e.getAttribute("href") === h || e.dataset.want === h) return;
     e.dataset.want = h;
     if (!e.getAttribute("href")) return e.setAttribute("href", h);
     const im = new Image(); im.onload = () => { if (e.dataset.want === h) e.setAttribute("href", h); }; im.src = h;   // troca de resolução sem piscar
+  }
+  { // camadas de cor da torre, por cima das imagens por horário
+    const els = {};
+    LAYERS.forEach(([n, mode, paint]) => {
+      if (!(n in GRADE_TOWER)) return;
+      const e = el("rect", { width: 2400, height: 2400 });
+      e.style.fill = PAINT[paint]; e.style.mixBlendMode = mode; $("todTower").appendChild(e); els[n] = e;
+    });
+    graded.push({ host: { dataset: { name: "torre" } }, els, grade: GRADE_TOWER });
   }
   function paintTower() { towerLayers.forEach((e, k) => { const op = weight(k); if (op > 0) setHref(e, towerHref(k)); e.style.opacity = op; }); }
   window.__paintTower = paintTower;
@@ -1013,7 +1044,11 @@
   const lerp = (a, t) => { const i = Math.min(2, Math.floor(t)); return a[i] + (a[i + 1] - a[i]) * (t - i); };
   function setTod(t) {
     tod = Math.max(0, Math.min(3, t));
-    graded.forEach((els) => { for (const n in els) els[n].style.opacity = lerp(GRADE[n], tod).toFixed(3); });
+    graded.forEach(({ host, els, grade }) => {
+      // a cor só entra na parte do horário que está mostrando o render original
+      const name = host.dataset.name, f = !name || NO_TOD.has(name) ? 0 : !(name in LIT) ? 1 : [0, 1, 2, 3].reduce((a, k) => a + (hasLit(name, k) ? 0 : weight(k)), 0);
+      for (const n in els) els[n].style.opacity = (lerp(grade[n], tod) * f).toFixed(3);
+    });
     paintTower(); media.forEach(paintSlot);
     const k = Math.round(tod), name = TIMES[k];
     document.querySelectorAll("[data-tod]").forEach((w) => {
@@ -1027,7 +1062,8 @@
   document.querySelectorAll("[data-tod]").forEach((w) => {
     w.innerHTML = `<div class="tod-head"><span class="tod-label">Horário</span><output class="tod-now"></output></div>
       <input type="range" min="0" max="3" step="0.01" value="${tod}" aria-label="Horário do dia">
-      <div class="tod-ticks">${TIMES.map((n, k) => `<button type="button" tabindex="-1" data-t="${k}">${n}</button>`).join("")}</div>`;
+      <div class="tod-ticks">${TIMES.map((n, k) => `<button type="button" tabindex="-1" data-t="${k}">${n}</button>`).join("")}</div>
+      <p class="tod-note" hidden>Sem janela: a luz do banheiro é a mesma em qualquer horário.</p>`;
     const r = w.querySelector("input");
     r.addEventListener("pointerdown", warmTod, { once: true });
     r.addEventListener("focus", warmTod, { once: true });
