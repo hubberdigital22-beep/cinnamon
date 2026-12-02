@@ -156,13 +156,42 @@
     #world.is-diving{transition:transform 1.5s cubic-bezier(.6,0,.9,.35)}
     #world.is-diving #pins,#world.is-diving #bays{opacity:0;transition:opacity .25s ease}
     .enter{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
-    .enter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.7);transform-origin:var(--ox,50%) var(--oy,50%);
+    .enter-pic{position:absolute;inset:0;opacity:0;transform:scale(1.7);transform-origin:var(--ox,50%) var(--oy,50%);
       clip-path:circle(0 at var(--ox,50%) var(--oy,50%));will-change:transform,clip-path}
-    .enter.is-on img{opacity:1;transform:scale(1);clip-path:circle(150% at var(--ox,50%) var(--oy,50%));
+    .enter-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .enter.is-on .enter-pic{opacity:1;transform:scale(1);clip-path:circle(150% at var(--ox,50%) var(--oy,50%));
       transition:clip-path 1.1s cubic-bezier(.7,0,.3,1),opacity .35s ease,transform 1.9s cubic-bezier(.16,1,.3,1)}
     .enter::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--ox,50%) var(--oy,50%),rgba(243,238,229,.55),rgba(243,238,229,0) 40%);opacity:0}
     .enter.is-on::after{animation:enterFlash 1.2s ease-out}
     @keyframes enterFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+
+    /* ---------- horário do dia: a mesma barra na torre e dentro do studio ----------
+       Camadas de cor da paleta com mix-blend-mode fixo; só a opacidade muda com a barra. */
+    .grade{position:absolute;inset:0;pointer-events:none}
+    .grade>*{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+    #todTower>*,.slot img{opacity:0;transition:opacity .6s ease}
+    .tod-drag .grade>*,.tod-drag #todTower>*,.tod-drag .slot img{transition:none}
+    .tod{position:absolute;z-index:3;left:clamp(.75rem,1.6vw,1.5rem);bottom:clamp(.75rem,1.6vw,1.5rem);width:min(21rem,calc(100% - 6rem));padding:.75rem .95rem .55rem;background:rgba(23,24,22,.66);border:1px solid var(--line)}
+    .tod-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+    .tod-label{font:500 .6rem/1 Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--tan)}
+    .tod-now{font-weight:300;font-size:.95rem}
+    .tod input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:2.75rem;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+    .tod input::-webkit-slider-runnable-track{height:1px;background:rgba(243,238,229,.45)}
+    .tod input::-moz-range-track{height:1px;background:rgba(243,238,229,.45)}
+    .tod input::-webkit-slider-thumb{-webkit-appearance:none;width:1.2rem;height:1.2rem;margin-top:-.6rem;border-radius:50%;border:0;background:var(--cream)}
+    .tod input::-moz-range-thumb{width:1.2rem;height:1.2rem;border-radius:50%;border:0;background:var(--cream)}
+    .tod input:focus-visible{outline:1px solid var(--tan);outline-offset:2px}
+    .tod-ticks{position:relative;height:1.6rem;margin-top:-.55rem}
+    .tod-ticks button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:.35rem .1rem;cursor:pointer;font:400 .6rem/1 Montserrat,sans-serif;letter-spacing:.08em;color:rgba(243,238,229,.55);white-space:nowrap}
+    .tod-ticks button:nth-child(1){left:.6rem;transform:none;padding-left:0}
+    .tod-ticks button:nth-child(2){left:calc(.6rem + (100% - 1.2rem) / 3)}
+    .tod-ticks button:nth-child(3){left:calc(.6rem + (100% - 1.2rem) * 2 / 3)}
+    .tod-ticks button:nth-child(4){left:auto;right:0;transform:none;padding-right:0}
+    .tod-ticks button[aria-current="true"],.tod-ticks button:hover{color:var(--cream)}
+    .stage .hint{bottom:calc(clamp(.75rem,1.6vw,1.5rem) + 7.2rem)}
+    .tour .tod{position:relative;left:auto;bottom:auto;width:min(22rem,34vw)}
+    .tour-side{display:grid;gap:.8rem;justify-items:end}
+    .tour-side .tod{margin-bottom:1.1rem}
     /* ---------- 360° dentro do studio ---------- */
     .pano{position:fixed;inset:0;z-index:60;background:var(--dark-2);opacity:0;transition:opacity .6s ease}
     .pano.is-open{opacity:1}
@@ -175,8 +204,9 @@
     .tour{position:fixed;inset:0;z-index:50;background:var(--dark-2);display:grid;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .6s ease}
     .tour.is-open{opacity:1}
     .tour-media{position:absolute;inset:0;overflow:hidden}
-    .tour-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,transform 14s linear;transform:scale(1.001)}
-    .tour-media img.is-on{opacity:1;transform:scale(1.07)}
+    .slot{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform 14s linear;transform:scale(1.001)}
+    .slot.is-on{opacity:1;transform:scale(1.07)}
+    .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .tour-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,22,.7) 0%,rgba(23,24,22,0) 22%,rgba(23,24,22,0) 55%,rgba(23,24,22,.85) 100%);pointer-events:none}
     .tour-top,.tour-bottom{position:relative;z-index:2;padding:clamp(1rem,2.4vw,2rem)}
     .tour-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
@@ -252,13 +282,19 @@
       .minimap{width:10.5rem}
       .minimap figcaption{display:none}
       .minimap button{width:1.25rem;height:1.25rem;margin:-.625rem 0 0 -.625rem;font-size:.5rem}
+      /* horário: no celular a barra da torre sai de cima da imagem e fica logo abaixo dela */
+      .tod.tod-out{position:relative;order:-1;left:auto;bottom:auto;width:auto;padding:.6rem 1rem .45rem;border-width:0 0 1px;background:var(--dark-2)}
+      .tod-now{font-size:.82rem}
+      .tour-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:end;justify-items:stretch}
+      .tour .tod{width:auto;padding:.5rem .7rem .35rem}
+      .tour-side .tod{margin-bottom:0}
       .stage.is-zoom .brand-m{display:none}
       .foot{padding-bottom:1.4rem}
     }
     @media (min-width:861px){.brand-m{display:none}}
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{transition:none!important;animation:none!important}
-      .tour-media img.is-on{transform:none}
+      .slot.is-on{transform:none}
     }
   </style>
 </head>
@@ -331,6 +367,7 @@
         </defs>
         <g id="world">
           <image id="towerImg" href="/img/andares-torre-1400.webp" width="2400" height="2400" preserveAspectRatio="none"/>
+          <g id="todTower" aria-hidden="true"></g>
           <rect class="dim" x="-2400" y="-2400" width="7200" height="7200" fill="#171816" fill-opacity=".55" mask="url(#focusMask)"/>
           <g id="floors"></g>
           <g id="bays"></g>
@@ -345,6 +382,7 @@
       <div class="tag" id="tag" aria-hidden="true"></div>
       <nav class="lift" id="lift" aria-label="Andares"></nav>
       <p class="hint" id="hint">Passe o cursor pela torre</p>
+      <div class="tod" data-tod></div>
     </div>
   </div>
 
@@ -393,7 +431,7 @@
 
 
   <!-- entrar no studio: a câmera mergulha no vão da fachada e a foto do interior se abre de dentro dele -->
-  <div class="enter" id="enter" hidden aria-hidden="true"><img id="enterImg" alt="" decoding="async"></div>
+  <div class="enter" id="enter" hidden aria-hidden="true"><div class="enter-pic" id="enterPic"><img id="enterImg" alt="" decoding="async"></div></div>
 
   <!-- Experiência 360° do site (360.html, mesmo viewer e mesmos panoramas) -->
   <div class="pano" id="pano" role="dialog" aria-modal="true" aria-label="Experiência 360°" hidden>
@@ -401,7 +439,7 @@
   </div>
   <!-- dentro do studio -->
   <div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="roomName" hidden>
-    <div class="tour-media" id="tourMedia"><img alt=""><img alt=""></div>
+    <div class="tour-media" id="tourMedia"><div class="slot"></div><div class="slot"></div></div>
     <div class="tour-top">
       <p class="tour-title" id="tourTitle"></p>
       <div class="tour-actions">
@@ -418,7 +456,8 @@
         <div class="rooms" id="rooms"></div>
         <div class="shots" id="shots" aria-label="Fotos deste ambiente"></div>
       </div>
-      <div style="display:grid;gap:.8rem;justify-items:end">
+      <div class="tour-side">
+        <div class="tod" data-tod></div>
         <figure class="minimap" id="minimap">
           <figcaption>Você está aqui</figcaption>
           <img src="/img/planta-1300.webp" width="1300" height="643" alt="Planta do studio com os ambientes marcados">
@@ -505,7 +544,7 @@
   function loadHi() {
     if (hiLoaded) return; hiLoaded = true;
     const big = (devicePixelRatio || 1) * svg.clientWidth > 900 ? "/img/andares-torre-4000.webp" : "/img/andares-torre-2400.webp";
-    const img = new Image(); img.src = big; img.onload = () => $("towerImg").setAttribute("href", big);
+    const img = new Image(); img.src = big; img.onload = () => { $("towerImg").setAttribute("href", big); if (window.__paintTower) window.__paintTower(); };
   }
 
   /* ===== câmera ===== */
@@ -788,15 +827,19 @@
   function showShot(i, j) {
     room = (i + ROOMS.length) % ROOMS.length; shot = j || 0;
     const r = ROOMS[room], [name, alt] = r.shots[shot];
-    const next = media[1 - front];
-    next.onload = () => { media[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; };
-    next.alt = alt; next.src = src(name, "big");
+    // cada lado da troca é um "slot" com uma camada por horário (ver horário do dia, abaixo)
+    const next = media[1 - front], imgs = [...next.querySelectorAll("img")];
+    const main = imgs[name in LIT ? Math.round(tod) : 0];
+    imgs.forEach((im) => { im.removeAttribute("src"); im.alt = ""; im.onload = null; });
+    next.dataset.name = name; main.alt = alt;
+    main.onload = () => { media[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; };
+    paintSlot(next);
     $("roomName").textContent = r.name; $("roomLine").textContent = r.line;
     $("tourCount").textContent = `${String(room + 1).padStart(2, "0")} / ${String(ROOMS.length).padStart(2, "0")}`;
     [...$("rooms").children].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
     [...$("minimap").querySelectorAll("button")].forEach((b, k) => b.setAttribute("aria-current", String(k === room)));
     // as fotos em 4k pesam 200–600 KB: adianta as do ambiente atual e a primeira do próximo
-    const warm = [...r.shots.map(([n]) => n), ROOMS[(room + 1) % ROOMS.length].shots[0][0]];
+    const warm = [...r.shots.map(([n]) => n), ROOMS[(room + 1) % ROOMS.length].shots[0][0]].map((n) => litName(n, Math.round(tod)));
     (window.requestIdleCallback || setTimeout)(() => warm.forEach((n) => { const i = new Image(); i.decoding = "async"; i.src = src(n, "big"); }));
     const sh = $("shots"); sh.innerHTML = "";
     r.shots.forEach(([n, a], k) => {
@@ -859,7 +902,9 @@
     if (reduce) return openTour(ENTRY_ROOM);
     entering = 1;
     loadHi();
-    enterImg.src = src(ROOMS[ENTRY_ROOM].shots[0][0], "big");
+    const en = ROOMS[ENTRY_ROOM].shots[0][0];
+    enterImg.src = src(litName(en, Math.round(tod)), "big");
+    $("enterPic").querySelector(".grade").style.display = en in LIT ? "none" : "";
     const go = () => {
       const r = stage.getBoundingClientRect();
       if (r.top < -2 || r.bottom > innerHeight + 2) {   // celular: a torre pode estar fora da tela
@@ -908,6 +953,100 @@
     if (e.key === "ArrowRight") showShot(room + 1);
     if (e.key === "ArrowLeft") showShot(room - 1);
   });
+
+  /* ===== horário do dia =====
+     Uma barra só (repetida na torre e no tour, sempre sincronizada).
+     A torre e os 6 renders do studio têm uma imagem por horário: o render original
+     (torre = pôr do sol, studio = tarde) e três variações de luz geradas a partir dele
+     no Higgsfield e alinhadas pixel a pixel ao original. Arrastar a barra funde as duas
+     imagens vizinhas (só opacidade). As fotos sem variação (banheiro e detalhes) recebem
+     camadas da paleta com mix-blend-mode fixo. */
+  const TIMES = ["Manhã", "Tarde", "Pôr do sol", "Noite"];
+  const SLUG = ["manha", "tarde", "por-do-sol", "noite"];
+  const TIME_SLUG = { manha: 0, tarde: 1, "por-do-sol": 2, noite: 3 };
+  const LIT = { torre: 2, "studio-01": 1, "studio-02": 1, "studio-03": 1, "studio-04": 1, "studio-05": 1, "studio-06": 1 };
+  function litName(name, k) { return !(name in LIT) || LIT[name] === k ? name : `${name}-${SLUG[k]}`; }
+  const PAINT = { cream: "var(--cream)", tan: "var(--tan)", dark: "var(--dark-3)" };
+  const LAYERS = [["lift", "screen", "cream"], ["soft", "soft-light", "cream"], ["warm", "soft-light", "tan"], ["amber", "multiply", "tan"],
+    ["desat", "saturation", "dark"], ["dim", "multiply", "dark"], ["vig", "normal", "vig"]];
+  //            manhã tarde pôr  noite
+  const GRADE = { lift: [.16, 0, 0, 0], soft: [.5, 0, 0, 0], warm: [0, 0, .95, .3], amber: [0, 0, .4, .7], desat: [0, 0, 0, .25], dim: [0, 0, .12, .62], vig: [0, 0, .35, .85] };
+  const graded = [];
+  function gradeHTML(host) {
+    const g = document.createElement("div"), els = {};
+    g.className = "grade"; g.setAttribute("aria-hidden", "true");
+    LAYERS.forEach(([n, mode, paint]) => {
+      const d = document.createElement("div");
+      d.style.mixBlendMode = mode;
+      d.style.background = paint === "vig" ? "radial-gradient(ellipse at 50% 45%, rgba(23,24,22,0) 35%, rgba(23,24,22,.95) 100%)" : PAINT[paint];
+      g.appendChild(d); els[n] = d;
+    });
+    host.appendChild(g); graded.push(els);
+  }
+  const weight = (k) => { const i = Math.min(3, Math.floor(tod)), f = tod - i; return k === i ? 1 : k === i + 1 ? f : 0; };
+  function paintSlot(m) {
+    const name = m.dataset.name; if (!name) return;
+    const has = name in LIT;
+    m.querySelectorAll("img").forEach((im, k) => {
+      const op = has ? weight(k) : k === 0 ? 1 : 0;
+      if (op > 0 && !im.getAttribute("src")) im.src = src(has ? litName(name, k) : name, "big");
+      im.style.opacity = op;
+    });
+    m.querySelector(".grade").style.display = has ? "none" : "";
+  }
+  // torre: 4 camadas <image> sobre o render; a resolução segue a do render (1400 → 2400/4000)
+  const towerLayers = SLUG.map(() => { const e = el("image", { width: 2400, height: 2400, preserveAspectRatio: "none" }); $("todTower").appendChild(e); return e; });
+  const towerHref = (k) => { const b = $("towerImg").getAttribute("href"); return k === LIT.torre ? b : b.replace("andares-torre-", `andares-torre-${SLUG[k]}-`); };
+  function setHref(e, h) {
+    if (e.getAttribute("href") === h || e.dataset.want === h) return;
+    e.dataset.want = h;
+    if (!e.getAttribute("href")) return e.setAttribute("href", h);
+    const im = new Image(); im.onload = () => { if (e.dataset.want === h) e.setAttribute("href", h); }; im.src = h;   // troca de resolução sem piscar
+  }
+  function paintTower() { towerLayers.forEach((e, k) => { const op = weight(k); if (op > 0) setHref(e, towerHref(k)); e.style.opacity = op; }); }
+  window.__paintTower = paintTower;
+  function warmTod() {   // ao tocar na barra: baixa os quatro horários do que está na tela
+    towerLayers.forEach((e, k) => setHref(e, towerHref(k)));
+    if (!tour.hidden) { const m = media[front]; if (m.dataset.name in LIT) m.querySelectorAll("img").forEach((im, k) => { if (!im.getAttribute("src")) im.src = src(litName(m.dataset.name, k), "big"); }); }
+  }
+  let tod = 2;
+  const lerp = (a, t) => { const i = Math.min(2, Math.floor(t)); return a[i] + (a[i + 1] - a[i]) * (t - i); };
+  function setTod(t) {
+    tod = Math.max(0, Math.min(3, t));
+    graded.forEach((els) => { for (const n in els) els[n].style.opacity = lerp(GRADE[n], tod).toFixed(3); });
+    paintTower(); media.forEach(paintSlot);
+    const k = Math.round(tod), name = TIMES[k];
+    document.querySelectorAll("[data-tod]").forEach((w) => {
+      const r = w.querySelector("input");
+      if (Math.abs(+r.value - tod) > .001) r.value = tod;
+      r.setAttribute("aria-valuetext", name);
+      w.querySelector("output").textContent = name;
+      w.querySelectorAll(".tod-ticks button").forEach((b, j) => b.setAttribute("aria-current", String(j === k)));
+    });
+  }
+  document.querySelectorAll("[data-tod]").forEach((w) => {
+    w.innerHTML = `<div class="tod-head"><span class="tod-label">Horário</span><output class="tod-now"></output></div>
+      <input type="range" min="0" max="3" step="0.01" value="${tod}" aria-label="Horário do dia">
+      <div class="tod-ticks">${TIMES.map((n, k) => `<button type="button" tabindex="-1" data-t="${k}">${n}</button>`).join("")}</div>`;
+    const r = w.querySelector("input");
+    r.addEventListener("pointerdown", warmTod, { once: true });
+    r.addEventListener("focus", warmTod, { once: true });
+    r.addEventListener("input", () => { document.body.classList.add("tod-drag"); setTod(+r.value); });
+    r.addEventListener("change", () => { document.body.classList.remove("tod-drag"); requestAnimationFrame(() => setTod(Math.round(+r.value))); });
+    r.addEventListener("keydown", (e) => {   // seta = um horário inteiro; não deixa a seta trocar o ambiente do tour
+      const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+      const to = e.key === "Home" ? 0 : e.key === "End" ? 3 : d === undefined ? null : Math.round(tod) + d;
+      if (to === null) return;
+      e.preventDefault(); e.stopPropagation(); setTod(to);
+    });
+    w.querySelector(".tod-ticks").onclick = (e) => { const b = e.target.closest("button"); if (b) setTod(+b.dataset.t); };
+  });
+  { const t = stage.querySelector(".tod"), mq = matchMedia("(max-width: 860px)");
+    const place = () => { if (mq.matches) stage.after(t); else stage.appendChild(t); t.classList.toggle("tod-out", mq.matches); };
+    place(); mq.addEventListener("change", place); }
+  media.forEach((m) => { m.innerHTML = SLUG.map(() => `<img alt="" decoding="async">`).join(""); gradeHTML(m); });
+  gradeHTML($("enterPic"));
+  { const h = new URLSearchParams(location.search).get("hora"); setTod(h in TIME_SLUG ? TIME_SLUG[h] : 2); }
 
   /* ===== início ===== */
   showView("tower"); paint();
