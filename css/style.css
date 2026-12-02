@@ -390,6 +390,12 @@ a{ color:inherit; text-decoration:none; }
 @media (max-width:767px){
   .header-360{ font-size:.6rem; letter-spacing:.22em; }
 }
+/* com o atalho "studio" ao lado do 360°, telas estreitas apertam o grupo */
+@media (max-width:420px){
+  .site-header__acoes{ gap:10px; }
+  .header-360{ gap:6px; letter-spacing:.16em; }
+  .header-360__icon{ width:20px; height:20px; }
+}
 /* hairline vertical entre os dois controles — só existe com o botão de menu */
 .site-header .header-menu-btn::before{
   content:"";
@@ -1290,6 +1296,7 @@ html.has-js .deperto__static{ display:none; }
    Sem JS: só o panorama plano da primeira cena, o contador e o título. */
 .tour{ padding-top:0; } /* divide o respiro com #estrutura, como #arquitetura */
 .tour__lead{ margin-top:1.6rem; }
+.tour__apto{ margin-top:1.4rem; }
 
 .tour__stage{
   position:relative;
